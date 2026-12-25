@@ -22,8 +22,14 @@
     </plurals>
     <string name="undo">Undo</string>
     <string name="kept">Kept in the gallery</string>
-    <string name="not_deleted">Not deleted</string>
-    <string name="not_restored">Could not restore</string>
+    <plurals name="not_deleted">
+        <item quantity="one">%d photo not deleted</item>
+        <item quantity="other">%d photos not deleted</item>
+    </plurals>
+    <plurals name="not_restored">
+        <item quantity="one">Could not restore %d photo</item>
+        <item quantity="other">Could not restore %d photos</item>
+    </plurals>
     <string name="restored">Restored</string>
     <string name="island_window">FotoShizu island</string>
 

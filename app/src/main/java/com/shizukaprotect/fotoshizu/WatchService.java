@@ -22,6 +22,7 @@ import android.provider.MediaStore;
 import android.widget.ImageView;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -50,7 +51,10 @@ public final class WatchService extends Service implements Island.Actions {
     /** Ekrandaki adanın sorduğu fotoğraflar. Düğmeler ve süre yalnızca bunlara işler. */
     private List<Photo> asked = new ArrayList<>();
     private boolean oneByOne;
-    private long[] lastDeleted;
+    /** "Geri al"ın kapsadığı fotoğraflar: teklifin süresi dolana kadar çöp kutusuna taşınanların hepsi. */
+    private final Set<Long> removed = new LinkedHashSet<>();
+    /** Aynı sürede silinmek istenip taşınmayanların sayısı. */
+    private int stuck;
 
     private final Runnable scan = this::scan;
     private ContentObserver observer;
@@ -70,7 +74,15 @@ public final class WatchService extends Service implements Island.Actions {
 
     /** TrashActivity işini bitirince çağırır. */
     static void finished(long[] ids, boolean trash, boolean ok) {
-        if (running != null) running.main.post(() -> { if (running != null) running.result(ids, trash, ok); });
+        WatchService service = running;
+        if (service == null) return;
+        service.worker.post(() -> {
+            // Android, bazı fotoğrafları taşıyamasa da isteği başarılı bildirir. Sonuca galeriden bakılır.
+            Set<Long> found = Gallery.found(service, ids, trash);
+            Set<Long> done = new LinkedHashSet<>();
+            for (long id : ids) if (found == null ? ok : found.contains(id)) done.add(id);
+            service.main.post(() -> { if (running == service) service.result(ids.length, trash, done); });
+        });
     }
 
     @Override public void onCreate() {
@@ -194,12 +206,8 @@ public final class WatchService extends Service implements Island.Actions {
             return;
         }
         answered();
-        if (pending.isEmpty()) {
-            oneByOne = false;
-            island.say(getString(R.string.kept), Ui.GOOD);
-        } else {
-            ask();
-        }
+        if (pending.isEmpty()) finishRound(false);
+        else ask();
     }
 
     @Override public void oneByOne() {
@@ -208,8 +216,18 @@ public final class WatchService extends Service implements Island.Actions {
     }
 
     @Override public void undo() {
-        if (lastDeleted != null) open(lastDeleted, false);
+        long[] ids = new long[removed.size()];
+        int i = 0;
+        for (long id : removed) ids[i++] = id;
+        forget();
+        if (ids.length > 0) open(ids, false);
         island.hide();
+    }
+
+    /** "Geri al" kullanıldı ya da süresi doldu. */
+    @Override public void forget() {
+        removed.clear();
+        stuck = 0;
     }
 
     private void open(long[] ids, boolean trash) {
@@ -220,16 +238,45 @@ public final class WatchService extends Service implements Island.Actions {
         }
     }
 
-    private void result(long[] ids, boolean trash, boolean ok) {
-        if (ok && trash) lastDeleted = ids;
+    /** done: isteğin gerçekten yerine geldiği fotoğraflar. */
+    private void result(int count, boolean trash, Set<Long> done) {
+        int failed = count - done.size();
+        if (trash) {
+            removed.addAll(done);
+            stuck += failed;
+        } else {
+            removed.removeAll(done); // ana sayfadan geri alınmış olabilir
+        }
         if (!pending.isEmpty()) {
             ask();
             return;
         }
+        if (trash) {
+            finishRound(true);
+            return;
+        }
         oneByOne = false;
-        if (!ok) island.say(getString(trash ? R.string.not_deleted : R.string.not_restored), Ui.BAD);
-        else if (trash) island.deleted(ids.length);
+        forget(); // haber, ekrandaki "Geri al" teklifinin yerine geçer
+        if (failed > 0) island.say(getResources().getQuantityString(R.plurals.not_restored, failed, failed), Ui.BAD);
         else island.say(getString(R.string.restored), Ui.GOOD);
+    }
+
+    /** Bekleyen fotoğraf kalmadı: arada silinenler de söylenir ve geri alınabilir. */
+    private void finishRound(boolean deletedLast) {
+        oneByOne = false;
+        String failed = stuck == 0 ? "" : getResources().getQuantityString(R.plurals.not_deleted, stuck, stuck);
+        int count = removed.size();
+        if (count > 0) {
+            // Son fotoğrafa "Tut" denmişse sayısız "taşındı" o fotoğraf için söylenmiş gibi olurdu.
+            String text = deletedLast && count == 1 && stuck == 0 ? getString(R.string.trashed)
+                : getResources().getQuantityString(R.plurals.trashed_many, count, count);
+            island.deleted(stuck == 0 ? text : text + "\n" + failed);
+        } else if (stuck > 0) {
+            stuck = 0;
+            island.say(failed, Ui.BAD);
+        } else {
+            island.say(getString(R.string.kept), Ui.GOOD);
+        }
     }
 
     private Notification notification() {

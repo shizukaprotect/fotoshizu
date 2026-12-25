@@ -10,9 +10,12 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Size;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** MediaStore sorguları. Hepsi arka plan iş parçacığından çağrılır. */
 final class Gallery {
@@ -47,6 +50,23 @@ final class Gallery {
         query.putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY);
         query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns.DATE_EXPIRES + " DESC");
         return read(context, query, limit);
+    }
+
+    /** Verilenlerden şu an çöp kutusunda (trashed) ya da galeride olanlar. Bakılamadıysa null. */
+    static Set<Long> found(Context context, long[] ids, boolean trashed) {
+        Bundle query = new Bundle();
+        query.putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, trashed ? MediaStore.MATCH_ONLY : MediaStore.MATCH_EXCLUDE);
+        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION,
+            MediaStore.MediaColumns._ID + " IN " + Arrays.toString(ids).replace('[', '(').replace(']', ')'));
+        try (Cursor c = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            new String[] {MediaStore.MediaColumns._ID}, query, null)) {
+            if (c == null) return null;
+            Set<Long> found = new HashSet<>();
+            while (c.moveToNext()) found.add(c.getLong(0));
+            return found;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** Klasör kimliği -> adı. */
