@@ -62,6 +62,7 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 - Kilit ekranından çekilen fotoğraf, kilit açılınca sorulur.
 - Android 11'de her silmede sistem onayı çıkar. Onaysız silme Android 12 ve üstünde, *Medya yönetimi* izniyle çalışır.
 - Videolarda ada açılmaz.
+- Dosya tarihi bir günden eski olan fotoğraflar sorulmaz. Hafıza kartı takınca ya da eski fotoğrafları kopyalayınca ada açılmasın diye.
 - Galeriye kaydedilmeyen fotoğraflar görülmez, örneğin bir uygulamanın yalnızca kendi içinde tuttukları.
 
 </details>

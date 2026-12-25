@@ -21,13 +21,22 @@ final class Gallery {
         MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.DATE_ADDED
     };
 
+    /** Dosyası, galeriye düşmesinden en az bu kadar saniye önce yazılmış fotoğraf yeni sayılmaz. */
+    private static final long OLD = 24 * 60 * 60;
+
     private Gallery() {}
 
-    /** Verilen andan (saniye) sonra galeriye düşenler, eskiden yeniye. */
+    /**
+     * Verilen andan (saniye) sonra galeriye düşenler, eskiden yeniye.
+     * DATE_ADDED galeriye kayıt anıdır, çekim anı değil: hafıza kartı takılınca ya da yedek kopyalanınca
+     * eski fotoğraflar da "yeni" görünür. Dosyanın kendi tarihi eskiyse sorulmaz.
+     */
     static List<Photo> since(Context context, long second) {
         Bundle query = new Bundle();
-        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, MediaStore.MediaColumns.DATE_ADDED + ">=?");
-        query.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, new String[] {String.valueOf(second)});
+        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION,
+            MediaStore.MediaColumns.DATE_ADDED + ">=? AND " + MediaStore.MediaColumns.DATE_MODIFIED + ">=?");
+        query.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
+            new String[] {String.valueOf(second), String.valueOf(second - OLD)});
         query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns._ID + " ASC");
         return read(context, query, Integer.MAX_VALUE);
     }
