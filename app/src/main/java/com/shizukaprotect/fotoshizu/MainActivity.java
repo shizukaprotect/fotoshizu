@@ -249,7 +249,7 @@ public final class MainActivity extends Activity {
             LinearLayout option = ui.label(choice[1], choice[2]);
             option.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
             option.setBackground(ui.press(ui.box(picked ? Ui.TINT : Ui.PANEL, picked ? Ui.ACCENT : Ui.EDGE, 12), 12));
-            option.setSelected(picked);
+            Ui.choice(option, picked);
             option.setOnClickListener(v -> {
                 store.source(choice[0]);
                 draw();
@@ -298,7 +298,7 @@ public final class MainActivity extends Activity {
                 store.place(target);
                 draw();
             });
-            button.setSelected(here);
+            Ui.choice(button, here);
             row.addView(button, ui.size(0, ui.dp(48), 1, i == 0 ? 0 : 6, 0));
         }
         panel.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 12));

@@ -16,9 +16,11 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -141,6 +143,18 @@ final class Ui {
         toggle.setTrackDrawable(states(track(ACCENT, ACCENT), track(WELL, EDGE)));
         toggle.setChecked(checked);
         return toggle;
+    }
+
+    /** Birkaç seçenekten biri. Ekran okuyucu bunu radyo düğmesi olarak, seçili olup olmadığıyla okur. */
+    static void choice(View view, boolean picked) {
+        view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(RadioButton.class.getName());
+                info.setCheckable(true);
+                info.setChecked(picked);
+            }
+        });
     }
 
     private Drawable knob(int color) {
