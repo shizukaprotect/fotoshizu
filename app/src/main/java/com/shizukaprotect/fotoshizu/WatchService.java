@@ -84,6 +84,7 @@ public final class WatchService extends Service implements Island.Actions {
         thread = new HandlerThread("galeri");
         thread.start();
         worker = new Handler(thread.getLooper());
+        worker.post(this::recall);
         observer = new ContentObserver(worker) {
             @Override public void onChange(boolean self) {
                 // Tek fotoğraf birkaç bildirim yollar; hepsi tek taramada toplanır.
@@ -126,8 +127,31 @@ public final class WatchService extends Service implements Island.Actions {
         unregisterReceiver(unlocked);
         thread.quitSafely();
         main.removeCallbacksAndMessages(null);
+        store.waiting(""); // nöbet kapatıldı; süreç ölürse ya da telefon kapanırsa buraya gelinmez
         island.hide();
         super.onDestroy();
+    }
+
+    /** Süreç öldüğünde ya da telefon kapandığında cevap bekleyen fotoğraflar yeniden sorulur. worker'da çalışır. */
+    private void recall() {
+        String ids = store.waiting();
+        if (ids.isEmpty()) return;
+        List<Photo> left = new ArrayList<>();
+        for (Photo photo : Gallery.byIds(this, ids)) {
+            if (seen.add(photo.id) && store.wants(photo)) left.add(photo);
+        }
+        main.post(() -> {
+            if (running != this || !Access.ready(this)) return;
+            pending.addAll(left);
+            remember();
+            ask();
+        });
+    }
+
+    private void remember() {
+        StringBuilder ids = new StringBuilder();
+        for (Photo photo : pending) ids.append(ids.length() == 0 ? "" : ",").append(photo.id);
+        store.waiting(ids.toString());
     }
 
     /** worker'da çalışır. */
@@ -144,6 +168,7 @@ public final class WatchService extends Service implements Island.Actions {
                 return;
             }
             pending.addAll(fresh);
+            remember();
             ask();
         });
     }
@@ -163,6 +188,7 @@ public final class WatchService extends Service implements Island.Actions {
             pending.clear();
             asked = new ArrayList<>();
             oneByOne = false;
+            remember();
             return;
         }
         long id = asked.get(asked.size() - 1).id;
@@ -177,6 +203,7 @@ public final class WatchService extends Service implements Island.Actions {
         List<Photo> photos = asked;
         asked = new ArrayList<>();
         pending.removeAll(photos);
+        remember();
         return photos;
     }
 

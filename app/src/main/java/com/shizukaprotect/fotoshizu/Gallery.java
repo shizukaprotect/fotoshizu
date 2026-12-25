@@ -41,6 +41,14 @@ final class Gallery {
         return read(context, query, Integer.MAX_VALUE);
     }
 
+    /** Virgülle ayrılmış kimliklerden hâlâ galeride duranlar, eskiden yeniye. */
+    static List<Photo> byIds(Context context, String ids) {
+        Bundle query = new Bundle();
+        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, MediaStore.MediaColumns._ID + " IN (" + ids + ")");
+        query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns._ID + " ASC");
+        return read(context, query, Integer.MAX_VALUE);
+    }
+
     /** Çöp kutusundakiler, en son silinen önce. */
     static List<Photo> trashed(Context context, int limit) {
         Bundle query = new Bundle();
