@@ -12,8 +12,11 @@
 
 </div>
 
-Her çektiğin fotoğraf saklanmaya değmez. FotoShizu, galeriye yeni bir fotoğraf düştüğünde ekranın üstünde
-**küçük bir ada** açar: **Sil** ya da **Tut**. Galeriye girmeden karar verirsin. Bir şeye dokunmazsan fotoğraf kalır.
+Bazen çekilen gereksiz fotoğraflar ve galerinin çöplüğe dönmesi canınızı sıkabilir. **FotoShizu**, tam olarak bu duruma
+çözüm olarak üretilmiş bir uygulamadır.
+
+Galeriye yeni bir fotoğraf düştüğünde ekranın üstünde **küçük bir ada** açılır: **Sil** ya da **Tut**. Galeriye girmeden
+karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 
 > **Erken sürüm.** Uygulama farklı telefonlarda düzenli olarak denenmedi. Arayüz şimdilik yalnızca Türkçe.
 
@@ -67,7 +70,7 @@ Her çektiğin fotoğraf saklanmaya değmez. FotoShizu, galeriye yeni bir fotoğ
 
 <img src="docs/assets/readme/h-03-tr.png" width="100%" alt="03 Kurulum">
 
-1. [Sürümler](https://github.com/shizukaprotect/fotoshizu/releases) sayfasından **`FotoShizu.apk`** dosyasını indir. Sayfa boşsa ilk sürüm henüz yayımlanmamıştır.
+1. [Sürümler](https://github.com/shizukaprotect/fotoshizu/releases) sayfasından **`FotoShizu.apk`** dosyasını indir.
 2. Dosyayı aç. Android, mağaza dışı uygulamalar için uyarır ve tarayıcına ya da dosya yöneticine kurulum izni ister. Kurduktan sonra bu izni kapatabilirsin.
 3. FotoShizu'yu aç, izinleri ver ve **Nöbeti başlat**'a dokun.
 
