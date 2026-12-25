@@ -30,6 +30,8 @@ public final class WatchService extends Service implements Island.Actions {
     private static final String CHANNEL = "nobet";
     /** Bir fotoğraf galeriye düştükten en çok bu kadar saniye sonra sorulur. */
     private static final long WINDOW = 600;
+    /** İzin eksik bildirimi. */
+    private static final int STOPPED = 2;
 
     private static WatchService running;
 
@@ -92,7 +94,29 @@ public final class WatchService extends Service implements Island.Actions {
         registerReceiver(unlocked, new IntentFilter(Intent.ACTION_USER_PRESENT));
     }
 
-    @Override public int onStartCommand(Intent intent, int flags, int id) { return START_STICKY; }
+    @Override public int onStartCommand(Intent intent, int flags, int id) {
+        // İzin geri alınınca Android süreci kapatıp servisi yeniden başlatır; o durumda hiçbir fotoğraf görülemez.
+        if (!Access.ready(this)) {
+            giveUp();
+            return START_NOT_STICKY;
+        }
+        getSystemService(NotificationManager.class).cancel(STOPPED);
+        return START_STICKY;
+    }
+
+    /** Nöbetteymiş gibi görünmek yerine durur ve nedenini söyler. İzin verilip uygulama açılınca nöbet yeniden başlar. */
+    private void giveUp() {
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        getSystemService(NotificationManager.class).notify(STOPPED, new Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setColor(Ui.ACCENT)
+            .setContentTitle(getString(R.string.stopped_title))
+            .setContentText(getString(R.string.stopped_text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build());
+        stopSelf();
+    }
 
     @Override public IBinder onBind(Intent intent) { return null; }
 
@@ -115,6 +139,10 @@ public final class WatchService extends Service implements Island.Actions {
         }
         if (!fresh.isEmpty()) main.post(() -> {
             if (running != this) return;
+            if (!Access.ready(this)) {
+                giveUp(); // üstte gösterme izni kapatılınca süreç kapanmaz, burada fark edilir
+                return;
+            }
             pending.addAll(fresh);
             ask();
         });
