@@ -1,28 +1,138 @@
-# FotoShizu
+<div align="center">
 
-Galeriye yeni bir fotoğraf düşünce ekranın üstünde küçük bir ada açılır: **Sil** ya da **Tut**.
-Android 11 ve üstü içindir.
+<img src="docs/assets/readme/hero.jpg" width="100%" alt="FotoShizu: when a new photo arrives, a small island opens with Delete and Keep">
 
-- Silinen fotoğraf Android'in çöp kutusuna gider, 30 gün içinde geri alınabilir.
-- Süre dolarsa fotoğraf kalır. Süre 2-30 saniye ya da süresizdir.
-- Her görselde, yalnızca kamera fotoğraflarında ya da seçilen klasörlerde açılır.
-- Uygulamanın internet izni yoktur.
+**English** · [Türkçe](README.tr.md)
 
-## Kurulum
+**Android 11+**  ·  **Java**  ·  **No extra libraries**  ·  **No internet access**  ·  **GPL-3.0**
 
-Bu deponun **Releases** sayfasından `FotoShizu.apk` dosyasını indir. APK'yı yalnızca oradan al.
+[Screens](#screens) · [Highlights](#highlights) · [Install](#install) · [Privacy](#privacy) · [Development](#development) · [Releases](https://github.com/shizukaprotect/fotoshizu/releases)
 
-## Derleme
+</div>
 
-- Her `main` gönderiminde GitHub denemelik bir APK derler: **Actions > APK > son çalışma > Artifacts**.
-- Sürüm yayımlamak için **Actions > APK > Run workflow**. İmza anahtarı eklenmemişse yayımlanmaz ([`SECURITY.md`](SECURITY.md)).
+Not every photo is worth keeping. When a new one lands in your gallery, FotoShizu opens **a small island** at the top
+of the screen: **Sil** (delete) or **Tut** (keep). You decide without opening the gallery. If you do nothing, the photo stays.
 
-## Bilinen sınırlar
+> **Early version.** The app has not been tested systematically on different phones. The interface is in Turkish only for now.
 
-- Kilit ekranından çekilen fotoğraf, kilit açılınca sorulur.
-- Android 11'de her silmede sistem onayı çıkar; onaysız silme Android 12 ile geldi.
-- Videolar sorulmaz.
+<a id="screens"></a>
 
-## Lisans
+<img src="docs/assets/readme/h-01.png" width="100%" alt="01 Screens">
 
-Kod GPL-3.0 (`LICENSE`). Shizu maskotu ayrı lisanslıdır (`LISANS-maskot.txt`). DM Sans, OFL (`OFL-DMSans.txt`).
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ada.png" alt="Island with delete and keep buttons above the camera"><br><b>Island</b><br><sub>Delete or keep</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ana.png" alt="Home screen with Shizu on watch and photos in the trash"><br><b>Home</b><br><sub>Turn on, turn off, undo</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ayarlar.png" alt="Settings with waiting time and image choice"><br><b>Settings</b><br><sub>Time, images, position</sub></td>
+  </tr>
+</table>
+
+<sub>Screens are drawn with sample content. They may look slightly different on your phone.</sub>
+
+<a id="highlights"></a>
+
+<img src="docs/assets/readme/h-02.png" width="100%" alt="02 Highlights">
+
+<img src="docs/assets/readme/highlights.jpg" width="100%" alt="Delete or keep. Undo. 2-30 seconds. Which images.">
+
+**Island**
+
+- **Works with any camera.** The app watches the gallery, not the camera, so it does not matter which app saves the photo.
+- **Hard to delete by mistake.** When time runs out the photo stays. Deleted photos go to the Android trash and can be restored for 30 days.
+- **Several photos at once.** They share one island: delete all, keep all or go through them one by one.
+
+**Settings**
+
+- **Waiting time:** 2-30 seconds, or until you choose.
+- **Images:** everything that lands in the gallery, only camera photos, or the folders you pick.
+- **Position:** left, centre or right, wherever your front camera is.
+
+**Shizu**
+
+- Keeps watch while the app is on and sleeps when you turn it off.
+
+<details>
+<summary><b>Known limits</b></summary>
+
+- Photos taken from the lock screen are asked about after you unlock.
+- On Android 11 the system confirms every deletion. Android 12 and later can skip it with the *Media management* permission.
+- The island does not open for videos.
+- Photos that are never saved to the gallery cannot be seen, such as those an app keeps to itself.
+
+</details>
+
+<a id="install"></a>
+
+<img src="docs/assets/readme/h-03.png" width="100%" alt="03 Install">
+
+1. Download **`FotoShizu.apk`** from [Releases](https://github.com/shizukaprotect/fotoshizu/releases). If the page is empty, the first version is not out yet.
+2. Open the file. Android warns about apps from outside the store and asks you to let your browser or file manager install it. You can turn that off afterwards.
+3. Open FotoShizu, grant the permissions and tap **Nöbeti başlat** (start watching).
+
+| Permission | Why |
+|---|---|
+| **Read photos** | To see new photos. Choose *Allow all* |
+| **Display over other apps** | To show the island |
+| **Media management** | To delete without a confirmation each time (Android 12+) |
+| **Notifications** | To show that it is watching (Android 13+) |
+| **Battery restriction** | To stay running in the background |
+
+Download the APK only from this repository's Releases page. The signing fingerprint is in [`SECURITY.md`](SECURITY.md).
+
+<details>
+<summary><b>If something goes wrong</b></summary>
+
+- **A permission button is greyed out:** open FotoShizu's page in the phone settings, tap the three dots at the top right and choose *Allow restricted settings*.
+- **The island stops appearing after a while:** turn off the battery restriction. On Xiaomi, Redmi and POCO phones also turn on *Autostart*.
+- **New photos are not noticed:** photo access must be *Allow all*, not *Selected photos*.
+
+</details>
+
+<a id="privacy"></a>
+
+<img src="docs/assets/readme/h-04.png" width="100%" alt="04 Privacy">
+
+- **No internet permission.** The app cannot send your photos anywhere.
+- **No account, ads or tracking.**
+- **No permanent deletion.** The app only moves photos to the trash, which Android empties after 30 days.
+
+<a id="development"></a>
+
+<img src="docs/assets/readme/h-05.png" width="100%" alt="05 Development">
+
+With JDK 17, Android SDK 34 and Gradle 8.7:
+
+```sh
+gradle assembleRelease
+```
+
+| File | Role |
+|---|---|
+| `WatchService` | Watches the gallery, opens the island |
+| `Island` | The island and its countdown |
+| `TrashActivity` | Moves to the trash, restores |
+| `MainActivity` | Home, settings and permissions |
+| `Gallery` | Gallery queries |
+
+GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and
+only if the repository has the private signing key ([`SECURITY.md`](SECURITY.md)).
+
+<a id="documents"></a>
+
+<img src="docs/assets/readme/h-06.png" width="100%" alt="06 Documents">
+
+- [`SECURITY.md`](SECURITY.md): protections, signing key, reporting (Turkish)
+- [`LISANS-maskot.txt`](LISANS-maskot.txt): using Shizu
+- [`OFL-DMSans.txt`](OFL-DMSans.txt): font licence
+
+<a id="license"></a>
+
+<img src="docs/assets/readme/h-07.png" width="100%" alt="07 License">
+
+**Code.** **GPL-3.0** (© 2026 shizukaprotect), see [`LICENSE`](LICENSE): you may use, change and share it, but anyone who
+shares it must offer the source under the same licence.
+
+**Mascot and names.** The Shizu character, its artwork and the names "Shizu" and "FotoShizu" are © 2026 shizukaprotect,
+all rights reserved. Modified versions must use their own name and mascot, see [`LISANS-maskot.txt`](LISANS-maskot.txt).
+
+**Font.** DM Sans is under the **SIL Open Font License**.

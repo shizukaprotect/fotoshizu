@@ -1,0 +1,138 @@
+<div align="center">
+
+<img src="docs/assets/readme/hero-tr.jpg" width="100%" alt="FotoShizu: yeni fotoğraf düşünce Sil ve Tut düğmeli bir ada açılır">
+
+[English](README.md) · **Türkçe**
+
+**Android 11+**  ·  **Java**  ·  **Ek kütüphane yok**  ·  **İnternet izni yok**  ·  **GPL-3.0**
+
+[Ekranlar](#ekranlar) · [Öne çıkanlar](#one-cikanlar) · [Kurulum](#kurulum) · [Gizlilik](#gizlilik) · [Geliştirme](#gelistirme) · [Sürümler](https://github.com/shizukaprotect/fotoshizu/releases)
+
+</div>
+
+Her çektiğin fotoğraf saklanmaya değmez. FotoShizu, galeriye yeni bir fotoğraf düştüğünde ekranın üstünde
+**küçük bir ada** açar: **Sil** ya da **Tut**. Galeriye girmeden karar verirsin. Bir şeye dokunmazsan fotoğraf kalır.
+
+> **Erken sürüm.** Uygulama farklı telefonlarda düzenli olarak denenmedi. Arayüz şimdilik yalnızca Türkçe.
+
+<a id="ekranlar"></a>
+
+<img src="docs/assets/readme/h-01-tr.png" width="100%" alt="01 Ekranlar">
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ada.png" alt="Kamera ekranının üstünde Sil ve Tut düğmeli ada"><br><b>Ada</b><br><sub>Sil ya da tut</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ana.png" alt="Ana sayfa, Shizu nöbette ve çöp kutusundaki fotoğraflar"><br><b>Ana sayfa</b><br><sub>Aç, kapat, geri al</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/readme/app-ayarlar.png" alt="Ayarlar ekranı, bekleme süresi ve görsel seçimi"><br><b>Ayarlar</b><br><sub>Süre, görseller, yer</sub></td>
+  </tr>
+</table>
+
+<sub>Ekranlar örnek içerikle çizilmiştir. Telefonunda küçük farklar olabilir.</sub>
+
+<a id="one-cikanlar"></a>
+
+<img src="docs/assets/readme/h-02-tr.png" width="100%" alt="02 Öne çıkanlar">
+
+<img src="docs/assets/readme/highlights-tr.jpg" width="100%" alt="Sil ya da tut. Geri al. 2-30 saniye. Hangi görseller.">
+
+**Ada**
+
+- **Her kamerayla çalışır.** Uygulama kamerayı değil galeriyi izler. Fotoğrafı hangi uygulama kaydederse kaydetsin ada açılır.
+- **Yanlışlıkla silmezsin.** Süre dolarsa fotoğraf kalır. Silinen fotoğraf Android'in çöp kutusuna gider ve 30 gün içinde geri alınabilir.
+- **Arka arkaya çekim.** Birkaç fotoğraf tek adada toplanır: *Hepsini sil*, *Hepsini tut* ya da *Tek tek bak*.
+
+**Ayarlar**
+
+- **Bekleme süresi:** 2-30 saniye ya da sen seçene kadar.
+- **Görseller:** galeriye düşen her görsel, yalnızca kamerayla çekilenler ya da seçtiğin klasörler.
+- **Yer:** ön kameran neredeyse ada orada açılır: sol, orta ya da sağ.
+
+**Shizu**
+
+- Uygulama açıkken nöbet tutar, kapatınca uyur.
+
+<details>
+<summary><b>Bilinen sınırlar</b></summary>
+
+- Kilit ekranından çekilen fotoğraf, kilit açılınca sorulur.
+- Android 11'de her silmede sistem onayı çıkar. Onaysız silme Android 12 ve üstünde, *Medya yönetimi* izniyle çalışır.
+- Videolarda ada açılmaz.
+- Galeriye kaydedilmeyen fotoğraflar görülmez, örneğin bir uygulamanın yalnızca kendi içinde tuttukları.
+
+</details>
+
+<a id="kurulum"></a>
+
+<img src="docs/assets/readme/h-03-tr.png" width="100%" alt="03 Kurulum">
+
+1. [Sürümler](https://github.com/shizukaprotect/fotoshizu/releases) sayfasından **`FotoShizu.apk`** dosyasını indir. Sayfa boşsa ilk sürüm henüz yayımlanmamıştır.
+2. Dosyayı aç. Android, mağaza dışı uygulamalar için uyarır ve tarayıcına ya da dosya yöneticine kurulum izni ister. Kurduktan sonra bu izni kapatabilirsin.
+3. FotoShizu'yu aç, izinleri ver ve **Nöbeti başlat**'a dokun.
+
+| İzin | Neden |
+|---|---|
+| **Fotoğrafları okuma** | Yeni düşen fotoğrafı görmek için. *Tümüne izin ver*'i seç |
+| **Üstte gösterme** | Adayı diğer uygulamaların üstünde açmak için |
+| **Medya yönetimi** | Her silmede onay sormamak için (Android 12+) |
+| **Bildirim** | Nöbette olduğunu göstermek için (Android 13+) |
+| **Pil kısıtlaması** | Arka planda kapanmamak için |
+
+APK'yı yalnızca bu deponun Sürümler sayfasından indir. İmza parmak izi [`SECURITY.md`](SECURITY.md) dosyasındadır.
+
+<details>
+<summary><b>Sorun olursa</b></summary>
+
+- **İzin düğmesi gri:** Telefonun ayarlarında FotoShizu'nun uygulama sayfasını aç, sağ üstteki üç noktaya dokun ve *Kısıtlanmış ayarlara izin ver*'i seç.
+- **Ada bir süre sonra açılmıyor:** Pil kısıtlamasını kapat. Xiaomi, Redmi ve POCO telefonlarda uygulama ayarlarından *Otomatik başlatma*'yı da aç.
+- **Yeni fotoğraf görülmüyor:** Fotoğraf izninde *Seçilen fotoğraflar* yerine *Tümüne izin ver* seçili olmalı.
+
+</details>
+
+<a id="gizlilik"></a>
+
+<img src="docs/assets/readme/h-04-tr.png" width="100%" alt="04 Gizlilik">
+
+- **İnternet izni yok.** Uygulama fotoğraflarını hiçbir yere gönderemez.
+- **Hesap, reklam ve izleme yok.**
+- **Kalıcı silme yok.** Uygulama fotoğrafı yalnızca çöp kutusuna taşır. Çöp kutusunu Android 30 gün sonra boşaltır.
+
+<a id="gelistirme"></a>
+
+<img src="docs/assets/readme/h-05-tr.png" width="100%" alt="05 Geliştirme">
+
+JDK 17, Android SDK 34 ve Gradle 8.7 ile:
+
+```sh
+gradle assembleRelease
+```
+
+| Dosya | Görevi |
+|---|---|
+| `WatchService` | Galeriyi izler, adayı açar |
+| `Island` | Ada ve geri sayım |
+| `TrashActivity` | Çöp kutusuna taşır, geri alır |
+| `MainActivity` | Ana sayfa, ayarlar ve izinler |
+| `Gallery` | Galeri sorguları |
+
+`main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca
+depoda gizli imza anahtarı varsa yayımlanır ([`SECURITY.md`](SECURITY.md)).
+
+<a id="belgeler"></a>
+
+<img src="docs/assets/readme/h-06-tr.png" width="100%" alt="06 Belgeler">
+
+- [`SECURITY.md`](SECURITY.md): korumalar, imza anahtarı, açık bildirme
+- [`LISANS-maskot.txt`](LISANS-maskot.txt): Shizu'yu kullanma
+- [`OFL-DMSans.txt`](OFL-DMSans.txt): yazı tipi lisansı
+
+<a id="lisans"></a>
+
+<img src="docs/assets/readme/h-07-tr.png" width="100%" alt="07 Lisans">
+
+**Kod.** **GPL-3.0** (© 2026 shizukaprotect), bkz. [`LICENSE`](LICENSE): kullanabilir, değiştirebilir ve paylaşabilirsin,
+ama paylaşan herkes kaynak kodunu da aynı lisansla sunmalıdır.
+
+**Maskot ve adlar.** Shizu karakteri, görselleri, "Shizu" ve "FotoShizu" adları © 2026 shizukaprotect, tüm hakları
+saklıdır. Değiştirilmiş sürümler kendi adını ve maskotunu kullanır, bkz. [`LISANS-maskot.txt`](LISANS-maskot.txt).
+
+**Yazı tipi.** DM Sans, **SIL Open Font License** altındadır.

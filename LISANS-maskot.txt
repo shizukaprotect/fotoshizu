@@ -2,23 +2,23 @@ Shizu maskotu
 Copyright (C) 2026 shizukaprotect. Tüm hakları saklıdır.
 
 Kapsam: Shizu'nun görünümü, simgesi, tüm pozları ve resimleri, "Shizu" ve
-"MediaShizu" adları (web/, android/ ve docs/ klasörlerindeki görseller dahil).
+"FotoShizu" adları (app/ ve docs/ klasörlerindeki görseller dahil).
 
 Serbest olanlar
-- MediaShizu'yu değiştirmeden, Shizu ile birlikte dağıtmak
-- MediaShizu'yu tanıtırken ekran görüntüsü kullanmak
+- FotoShizu'yu değiştirmeden, Shizu ile birlikte dağıtmak
+- FotoShizu'yu tanıtırken ekran görüntüsü kullanmak
 
 İzin gerektirenler
 - Shizu'yu başka bir uygulamada, üründe, markada veya satışta kullanmak
 - Shizu'yu veya bu adları taşıyan değiştirilmiş bir sürüm yayımlamak:
   türetilen uygulama kendi adını ve kendi maskotunu kullanmalıdır
 
-Kaynak kodu, Shizu'yu çizen web/shizu3d.js dahil, GPL-3.0 ile lisanslıdır
+Kaynak kodu GPL-3.0 ile lisanslıdır
 (LICENSE). Bu dosya koda ek kısıtlama getirmez. Ancak GPL-3.0 kodun kullanım
-iznidir; Shizu ve MediaShizu adlarını veya karakterini bir ürünün kimliği olarak
+iznidir; Shizu ve FotoShizu adlarını veya karakterini bir ürünün kimliği olarak
 kullanma izni vermez.
 
-English: the Shizu character, its artwork and the names "Shizu" and "MediaShizu"
+English: the Shizu character, its artwork and the names "Shizu" and "FotoShizu"
 are (C) 2026 shizukaprotect, all rights reserved. You may redistribute unmodified
-MediaShizu with them.
+FotoShizu with them.
 Modified versions must use their own name and mascot. The source code is GPL-3.0.

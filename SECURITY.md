@@ -6,7 +6,7 @@ Açığı herkese açık bir issue olarak yazma. Depodaki **Security > Report a 
 
 - Uygulamanın internet izni yoktur, fotoğraflar telefondan çıkmaz.
 - Silinen fotoğraf Android'in çöp kutusuna gider, kalıcı silme yapılmaz.
-- Yayımlanan APK geliştiricinin gizli anahtarıyla imzalanır. Anahtar depoda durmaz.
+- Yayımlanan APK geliştiricinin gizli anahtarıyla imzalanır. Anahtar depoda durmaz. Sertifikanın SHA-256 parmak izi: `f894e5c9c10108899df6b7b1fb841b76aa638b9bdabef0cbbe6c78bf4d730b3d`. APK'yı yalnızca bu deponun Releases sayfasından indir ve `SHA256SUMS` ile karşılaştır.
 
 ## İmza anahtarı
 
