@@ -120,7 +120,8 @@ gradle assembleRelease
 | `Gallery` | Galeri sorguları |
 
 `main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca
-depoda gizli imza anahtarı varsa yayımlanır ([`SECURITY.md`](SECURITY.md)).
+depoda gizli imza anahtarı varsa yayımlanır ([`SECURITY.md`](SECURITY.md)). Pull request'lerde APK gizli anahtar
+olmadan derlenir ve yayımlanmaz; yalnızca derlenip derlenmediğine bakılır.
 
 <a id="belgeler"></a>
 
