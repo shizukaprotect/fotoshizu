@@ -8,6 +8,8 @@
 
 [Screens](#screens) · [Highlights](#highlights) · [Install](#install) · [Privacy](#privacy) · [Development](#development) · [Releases](https://github.com/shizukaprotect/fotoshizu/releases)
 
+<a href="https://github.com/shizukaprotect/fotoshizu/releases/latest"><img src="docs/assets/readme/indir.png" width="380" alt="Download the APK"></a>
+
 </div>
 
 Not every photo is worth keeping. When a new one lands in your gallery, FotoShizu opens **a small island** at the top

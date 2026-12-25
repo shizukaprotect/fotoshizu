@@ -8,6 +8,8 @@
 
 [Ekranlar](#ekranlar) · [Öne çıkanlar](#one-cikanlar) · [Kurulum](#kurulum) · [Gizlilik](#gizlilik) · [Geliştirme](#gelistirme) · [Sürümler](https://github.com/shizukaprotect/fotoshizu/releases)
 
+<a href="https://github.com/shizukaprotect/fotoshizu/releases/latest"><img src="docs/assets/readme/indir-tr.png" width="380" alt="APK'yı indir"></a>
+
 </div>
 
 Her çektiğin fotoğraf saklanmaya değmez. FotoShizu, galeriye yeni bir fotoğraf düştüğünde ekranın üstünde
