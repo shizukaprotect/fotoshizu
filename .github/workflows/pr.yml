@@ -1,0 +1,35 @@
+name: PR
+
+on:
+  pull_request:
+    branches: [main]
+
+# Gizli değer kullanmaz, hiçbir şey yayımlamaz. İmzalı APK ve sürüm yalnızca apk.yml'dedir.
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          gradle-version: 8.7
+      - name: Derle
+        run: gradle --no-daemon assembleRelease # anahtar yok: geçici hata ayıklama anahtarıyla imzalanır
+      - name: Denetle
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/34.* | tail -1)
+          "$tools/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk

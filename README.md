@@ -118,7 +118,8 @@ gradle assembleRelease
 | `Gallery` | Gallery queries |
 
 GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and
-only if the repository has the private signing key ([`SECURITY.md`](SECURITY.md)).
+only if the repository has the private signing key ([`SECURITY.md`](SECURITY.md)). Pull requests are built without the
+private key and nothing is published; this only checks that the app compiles.
 
 <a id="documents"></a>
 
