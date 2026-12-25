@@ -23,6 +23,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Ön kameranın hemen altında açılan ada. Yalnızca ana iş parçacığından kullanılır. */
 final class Island {
@@ -36,6 +38,8 @@ final class Island {
     private static final int TICK = 50;
     /** Ada açılırken ya da içeriği değişirken parmağın altına gelen düğme basılmış sayılmasın. */
     private static final int GUARD = 400;
+    /** Adaya sığan önizleme. Daha çok fotoğraf varsa hepsi görülemez ve "Hepsini sil" ikinci dokunuş ister. */
+    private static final int COVERS = 5;
 
     private final Context context;
     /** Metinler servisten alınır; pencere bağlamı uygulamaya seçilen dili bilmeyebilir. */
@@ -49,6 +53,8 @@ final class Island {
     private View shown;
     private Runnable tick;
     private long shownAt;
+    /** Görünmeyenleri de silen ilk dokunuş yapıldı. */
+    private boolean sure;
 
     Island(Context service, Store store, Actions actions) {
         texts = service.getResources();
@@ -61,24 +67,29 @@ final class Island {
         this.actions = actions;
     }
 
-    /** Önizlemenin konacağı yeri döndürür; ada açılamadıysa null. */
-    ImageView ask(int count, boolean canSplit) {
+    /** Önizlemelerin konacağı yerleri en yeni fotoğraftan başlayarak döndürür; ada açılamadıysa null. */
+    List<ImageView> ask(int count, boolean canSplit) {
         LinearLayout card = ui.column();
         card.setBackground(ui.box(Ui.BG, Ui.EDGE, 28));
         card.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
 
         LinearLayout head = ui.row();
-        ImageView cover = ui.cover(56, 14);
-        cover.setContentDescription(texts.getString(R.string.new_photo));
-        head.addView(cover);
+        List<ImageView> covers = new ArrayList<>();
+        if (count == 1) {
+            ImageView cover = ui.cover(56, 14);
+            cover.setContentDescription(texts.getString(R.string.new_photo));
+            head.addView(cover);
+            covers.add(cover);
+        }
         String title = count == 1 ? texts.getString(R.string.keep_this) : texts.getQuantityString(R.plurals.keep_these, count, count);
         LinearLayout words = ui.label(title, texts.getString(store.forever() ? R.string.waits_for_you : R.string.kept_if_ignored));
-        head.addView(words, ui.size(0, Ui.WRAP, 1, 12, 0));
+        head.addView(words, ui.size(0, Ui.WRAP, 1, count == 1 ? 12 : 0, 0));
         TextView left = ui.text("", 15, Ui.SOFT, true);
         left.setBackground(ui.box(Ui.TINT, 0, 99));
         left.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
         head.addView(left, ui.size(Ui.WRAP, Ui.WRAP, 0, 8, 0));
         card.addView(head);
+        if (count > 1) card.addView(strip(count, covers), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
         card.setAccessibilityPaneTitle(((TextView) words.getChildAt(0)).getText()); // ada açılınca okunur
 
         ProgressBar bar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
@@ -92,7 +103,21 @@ final class Island {
         bar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         LinearLayout buttons = ui.row();
-        Button remove = ui.button(texts.getString(count == 1 ? R.string.delete : R.string.delete_all), Ui.PANEL, Ui.BAD, Ui.BAD, v -> { if (ready()) actions.remove(); });
+        Button remove = ui.button(texts.getString(count == 1 ? R.string.delete : R.string.delete_all), Ui.PANEL, Ui.BAD, Ui.BAD, v -> {
+            if (!ready()) return;
+            // Medya yönetimi izni yoksa sayıyı ve onayı zaten Android sorar.
+            if (count <= COVERS || sure || !Access.media(context)) {
+                actions.remove();
+                return;
+            }
+            sure = true;
+            shownAt = SystemClock.uptimeMillis(); // çift dokunuş onay sayılmasın
+            String again = texts.getString(R.string.tap_again);
+            ((Button) v).setText(texts.getQuantityString(R.plurals.delete_these, count, count));
+            ((TextView) words.getChildAt(1)).setText(again);
+            card.setAccessibilityPaneTitle(again);
+            if (tick != null) countDown(patience(store.seconds() * 1000), left, bar);
+        });
         Button keep = ui.button(texts.getString(count == 1 ? R.string.keep : R.string.keep_all), Ui.ACCENT, 0, Ui.ON_ACCENT, v -> { if (ready()) actions.keep(); });
         buttons.addView(remove, ui.size(0, ui.dp(50), 1, 0, 0));
         buttons.addView(keep, ui.size(0, ui.dp(50), 1, 10, 0));
@@ -110,7 +135,26 @@ final class Island {
         } else {
             countDown(patience(store.seconds() * 1000), left, bar);
         }
-        return cover;
+        return covers;
+    }
+
+    /** Birden çok fotoğrafın önizlemeleri; sığmayanların sayısı sonda yazar. */
+    private LinearLayout strip(int count, List<ImageView> covers) {
+        LinearLayout strip = ui.row();
+        int visible = count > COVERS ? COVERS - 1 : count;
+        for (int i = 0; i < visible; i++) {
+            ImageView cover = ui.cover(48, 10);
+            strip.addView(cover, ui.size(ui.dp(48), ui.dp(48), 0, i == 0 ? 0 : 6, 0));
+            covers.add(cover);
+        }
+        if (count > visible) {
+            TextView more = ui.text("+" + (count - visible), 15, Ui.SOFT, true);
+            more.setGravity(Gravity.CENTER);
+            more.setBackground(ui.box(Ui.TINT, 0, 10));
+            more.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); // sayı başlıkta okunur
+            strip.addView(more, ui.size(ui.dp(48), ui.dp(48), 0, 6, 0));
+        }
+        return strip;
     }
 
     void deleted(int count) {
@@ -148,6 +192,7 @@ final class Island {
 
     private void countDown(long total, TextView left, ProgressBar bar) {
         // Animasyon kullanılmaz: telefonda animasyonlar kapalıysa süre anında dolardı.
+        if (tick != null) handler.removeCallbacks(tick);
         long end = SystemClock.uptimeMillis() + total;
         tick = new Runnable() {
             @Override public void run() {
@@ -203,6 +248,7 @@ final class Island {
         // Haber veren küçük adanın yazısı ilk parçasıdır.
         if (view.getAccessibilityPaneTitle() == null) view.setAccessibilityPaneTitle(((TextView) ((LinearLayout) view).getChildAt(0)).getText());
         shown = view;
+        sure = false;
         shownAt = SystemClock.uptimeMillis();
         return true;
     }

@@ -45,7 +45,7 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 
 - **Her kamerayla çalışır.** Uygulama kamerayı değil galeriyi izler. Fotoğrafı hangi uygulama kaydederse kaydetsin ada açılır.
 - **Yanlışlıkla silmezsin.** Süre dolarsa fotoğraf kalır. Silinen fotoğraf Android'in çöp kutusuna gider ve 30 gün içinde geri alınabilir.
-- **Arka arkaya çekim.** Birkaç fotoğraf tek adada toplanır: *Hepsini sil*, *Hepsini tut* ya da *Tek tek bak*.
+- **Arka arkaya çekim.** Birkaç fotoğraf tek adada toplanır: *Hepsini sil*, *Hepsini tut* ya da *Tek tek bak*. Beşten fazlaysa *Hepsini sil* ikinci dokunuş ister.
 
 **Ayarlar**
 
