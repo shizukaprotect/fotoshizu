@@ -60,6 +60,7 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 - Photos taken from the lock screen are asked about after you unlock.
 - On Android 11 the system confirms every deletion. Android 12 and later can skip it with the *Media management* permission.
 - The island does not open for videos.
+- Photos whose file is more than a day old are not asked about, so inserting a memory card or copying old photos does not open the island.
 - Photos that are never saved to the gallery cannot be seen, such as those an app keeps to itself.
 
 </details>
