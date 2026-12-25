@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ada -->
+    <string name="new_photo">New photo</string>
+    <string name="keep_this">Keep this photo?</string>
+    <plurals name="keep_these">
+        <item quantity="one">Keep %d photo?</item>
+        <item quantity="other">Keep %d photos?</item>
+    </plurals>
+    <string name="waits_for_you">Waits until you choose</string>
+    <string name="kept_if_ignored">Stays if you do nothing</string>
+    <string name="seconds">%d s</string>
+    <string name="delete">Delete</string>
+    <string name="delete_all">Delete all</string>
+    <string name="keep">Keep</string>
+    <string name="keep_all">Keep all</string>
+    <string name="one_by_one">Go one by one</string>
+    <string name="trashed">Moved to trash</string>
+    <plurals name="trashed_many">
+        <item quantity="one">%d photo in the trash</item>
+        <item quantity="other">%d photos in the trash</item>
+    </plurals>
+    <string name="undo">Undo</string>
+    <string name="kept">Kept in the gallery</string>
+    <string name="not_deleted">Not deleted</string>
+    <string name="not_restored">Could not restore</string>
+    <string name="restored">Restored</string>
+    <string name="island_window">FotoShizu island</string>
+
+    <!-- Bildirim -->
+    <string name="channel">Watching</string>
+
+    <!-- Ana sayfa -->
+    <string name="photos">Photos</string>
+    <string name="settings">Settings</string>
+    <string name="permissions">Permissions</string>
+    <string name="state_on">● On</string>
+    <string name="state_off">● Off</string>
+    <string name="shizu_awake">Shizu is awake</string>
+    <string name="shizu_asleep">Shizu is asleep</string>
+    <string name="on_watch">Shizu is on watch</string>
+    <string name="on_watch_note">The island opens for new photos</string>
+    <string name="asleep_note">The island stays closed for new photos</string>
+    <string name="power">Turn the island on or off</string>
+    <string name="in_trash">In the trash</string>
+    <string name="restore">Restore</string>
+    <string name="trash_empty">The trash is empty.</string>
+    <string name="trash_note">Android permanently deletes items in the trash after 30 days.</string>
+    <string name="gallery">Gallery</string>
+
+    <!-- Ayarlar -->
+    <string name="access_button">Permissions and restrictions</string>
+    <string name="wait_time">Waiting time</string>
+    <string name="wait_time_seconds">Waiting time in seconds</string>
+    <string name="no_limit">No limit</string>
+    <string name="wait_forever">Wait until I choose</string>
+    <string name="source_title">Which images should it open for?</string>
+    <string name="source_all">Every image that lands in the gallery</string>
+    <string name="source_all_note">Including downloads and screenshots</string>
+    <string name="source_camera">Only photos taken with a camera</string>
+    <string name="source_camera_note">Whichever camera app you use</string>
+    <string name="source_folders">Choose folder by folder</string>
+    <string name="source_folders_note">For example Camera on, WhatsApp off</string>
+    <string name="no_folders">No folders found in the gallery</string>
+    <string name="folders_title">Which folders should the island open for?</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="place_title">Island position</string>
+    <string name="left">Left</string>
+    <string name="center">Centre</string>
+    <string name="right">Right</string>
+    <string name="place_note">Choose where your front camera is.</string>
+
+    <!-- İzinler -->
+    <string name="access_title">A few permissions and we are ready</string>
+    <string name="access_note">The app has no internet permission, so your photos never leave your phone.</string>
+    <string name="photos_permission">Read photos</string>
+    <string name="photos_why">Required. Choose \"Allow all\"</string>
+    <string name="overlay_permission">Display over other apps</string>
+    <string name="overlay_why">Required to show the island</string>
+    <string name="media_permission">Media management</string>
+    <string name="media_why">To delete without asking each time</string>
+    <string name="notifications_permission">Notifications</string>
+    <string name="notifications_why">To show you that it is watching</string>
+    <string name="limits_title">Turn off restrictions</string>
+    <string name="battery_limit">Battery restriction</string>
+    <string name="battery_why">So it is not closed in the background</string>
+    <string name="unused_limit">Pausing when unused</string>
+    <string name="unused_why">Turn off \"Pause app activity if unused\" in the app settings</string>
+    <string name="grey_title">Is a permission button greyed out?</string>
+    <string name="grey_note">Open the app settings, tap the three dots at the top right and choose \"Allow restricted settings\". Then come back here.</string>
+    <string name="open_app_settings">Open app settings</string>
+    <string name="done">Done</string>
+    <string name="start_watching">Start watching</string>
+    <string name="required_first">Grant the required permissions first</string>
+    <string name="granted">✓ Granted</string>
+    <string name="turn_on">Allow</string>
+    <string name="allow_all_needed">I cannot see new photos unless you choose \"Allow all\"</string>
+</resources>

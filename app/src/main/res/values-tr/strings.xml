@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Türkçe metinler values/ içindedir, buraya ekleme. Bu dosya yalnızca Türkçenin desteklendiğini bildirir:
+    olmasaydı, dilleri "Türkçe, İngilizce" sırasıyla ayarlı bir telefonda Android İngilizceyi seçerdi.
+-->
+<resources>
+    <string name="settings">Ayarlar</string>
+</resources>

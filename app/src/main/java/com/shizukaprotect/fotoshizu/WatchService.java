@@ -156,7 +156,7 @@ public final class WatchService extends Service implements Island.Actions {
         pending.removeAll(asked());
         if (pending.isEmpty()) {
             oneByOne = false;
-            island.say("Galeride kaldı", Ui.GOOD);
+            island.say(getString(R.string.kept), Ui.GOOD);
         } else {
             ask();
         }
@@ -187,21 +187,21 @@ public final class WatchService extends Service implements Island.Actions {
             return;
         }
         oneByOne = false;
-        if (!ok) island.say(trash ? "Silinmedi" : "Geri alınamadı", Ui.BAD);
+        if (!ok) island.say(getString(trash ? R.string.not_deleted : R.string.not_restored), Ui.BAD);
         else if (trash) island.deleted(ids.length);
-        else island.say("Geri alındı", Ui.GOOD);
+        else island.say(getString(R.string.restored), Ui.GOOD);
     }
 
     private Notification notification() {
-        NotificationChannel channel = new NotificationChannel(CHANNEL, "Nöbet", NotificationManager.IMPORTANCE_LOW);
+        NotificationChannel channel = new NotificationChannel(CHANNEL, getString(R.string.channel), NotificationManager.IMPORTANCE_LOW);
         channel.setShowBadge(false);
         getSystemService(NotificationManager.class).createNotificationChannel(channel);
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notify)
             .setColor(Ui.ACCENT)
-            .setContentTitle("Shizu nöbette")
-            .setContentText("Yeni fotoğrafta ada açılır")
+            .setContentTitle(getString(R.string.on_watch))
+            .setContentText(getString(R.string.on_watch_note))
             .setContentIntent(open)
             .setOngoing(true)
             .build();

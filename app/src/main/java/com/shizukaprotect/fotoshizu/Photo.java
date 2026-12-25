@@ -17,7 +17,7 @@ final class Photo {
     Photo(long id, String bucket, String folder, String path, long added) {
         this.id = id;
         this.bucket = bucket == null ? "" : bucket;
-        this.folder = folder == null ? "Galeri" : folder;
+        this.folder = folder;
         this.path = path == null ? "" : path;
         this.added = added;
     }

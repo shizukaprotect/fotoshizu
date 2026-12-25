@@ -14,9 +14,9 @@
 
 Unwanted photos and a gallery that turns into a dump can get on your nerves. **FotoShizu** was made to solve exactly that.
 
-When a new photo lands in your gallery, **a small island** opens at the top of the screen: **Sil** (delete) or **Tut** (keep). You decide without opening the gallery. If you do nothing, the photo stays.
+When a new photo lands in your gallery, **a small island** opens at the top of the screen: **Delete** or **Keep**. You decide without opening the gallery. If you do nothing, the photo stays.
 
-> **Early version.** The app has not been tested systematically on different phones. The interface is in Turkish only for now.
+> **Early version.** The app has not been tested systematically on different phones. The interface is in Turkish and English. It follows the phone's language, and Android 13 and later can set it separately in the app settings. The screenshots show the Turkish version.
 
 <a id="screens"></a>
 
@@ -70,7 +70,7 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 
 1. Download **`FotoShizu.apk`** from [Releases](https://github.com/shizukaprotect/fotoshizu/releases).
 2. Open the file. Android warns about apps from outside the store and asks you to let your browser or file manager install it. You can turn that off afterwards.
-3. Open FotoShizu, grant the permissions and tap **Nöbeti başlat** (start watching).
+3. Open FotoShizu, grant the permissions and tap **Start watching**.
 
 | Permission | Why |
 |---|---|
