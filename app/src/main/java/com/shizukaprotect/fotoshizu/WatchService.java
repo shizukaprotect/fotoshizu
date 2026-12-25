@@ -45,6 +45,8 @@ public final class WatchService extends Service implements Island.Actions {
 
     // Yalnızca ana iş parçacığında kullanılır.
     private final List<Photo> pending = new ArrayList<>();
+    /** Ekrandaki adanın sorduğu fotoğraflar. Düğmeler ve süre yalnızca bunlara işler. */
+    private List<Photo> asked = new ArrayList<>();
     private boolean oneByOne;
     private long[] lastDeleted;
 
@@ -120,12 +122,19 @@ public final class WatchService extends Service implements Island.Actions {
 
     private void ask() {
         if (pending.isEmpty()) return;
-        // Kilit ekranının üstüne çıkılamaz; kilit açılınca sorulur.
-        if (getSystemService(KeyguardManager.class).isKeyguardLocked()) return;
-        List<Photo> asked = asked();
+        // Kilit ekranının üstüne çıkılamaz; kilit açılınca sorulur. Açık kalan ada yeni gelenleri
+        // göstermediği için kaldırılır, yoksa kilit açılınca eski soruyla karşılaşılır.
+        if (getSystemService(KeyguardManager.class).isKeyguardLocked()) {
+            asked = new ArrayList<>();
+            island.hide();
+            return;
+        }
+        asked = new ArrayList<>(oneByOne ? pending.subList(0, 1) : pending);
         ImageView cover = island.ask(asked.size(), asked.size() > 1);
         if (cover == null) {
             pending.clear();
+            asked = new ArrayList<>();
+            oneByOne = false;
             return;
         }
         long id = asked.get(asked.size() - 1).id;
@@ -135,25 +144,28 @@ public final class WatchService extends Service implements Island.Actions {
         });
     }
 
-    /** Düğmelerin geçerli olduğu fotoğraflar. */
-    private List<Photo> asked() { return new ArrayList<>(oneByOne ? pending.subList(0, 1) : pending); }
+    /** Sorulan fotoğraflar karara bağlandı. */
+    private List<Photo> answered() {
+        List<Photo> photos = asked;
+        asked = new ArrayList<>();
+        pending.removeAll(photos);
+        return photos;
+    }
 
     @Override public void remove() {
-        if (pending.isEmpty()) return;
-        List<Photo> asked = asked();
-        pending.removeAll(asked);
+        if (asked.isEmpty()) return;
         // Ada, etkinlik başlatılana kadar ekranda kalmalı: Android 15 bunu şart koşuyor.
-        open(Photo.ids(asked), true);
+        open(Photo.ids(answered()), true);
         island.hide();
     }
 
     /** "Tut"a basıldı ya da süre doldu. */
     @Override public void keep() {
-        if (pending.isEmpty()) {
+        if (asked.isEmpty()) {
             island.hide();
             return;
         }
-        pending.removeAll(asked());
+        answered();
         if (pending.isEmpty()) {
             oneByOne = false;
             island.say("Galeride kaldı", Ui.GOOD);
