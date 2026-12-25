@@ -32,6 +32,8 @@ import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final int HOME = 0, SETTINGS = 1, ACCESS = 2;
+    /** Ana sayfada gösterilen en çok çöp kutusu fotoğrafı. */
+    private static final int LISTED = 30;
 
     private final ExecutorService background = Executors.newSingleThreadExecutor();
     private Ui ui;
@@ -156,31 +158,46 @@ public final class MainActivity extends Activity {
         LinearLayout list = ui.panel(0);
         body.addView(list, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
         background.execute(() -> {
-            List<Photo> photos = Gallery.trashed(this, 30);
+            List<Photo> photos = Gallery.trashed(this, LISTED + 1); // fazladan biri: gösterilmeyen var mı
             runOnUiThread(() -> { if (!isDestroyed()) trash(list, photos); });
         });
     }
 
     private void trash(LinearLayout list, List<Photo> photos) {
-        for (Photo photo : photos) {
+        boolean more = photos.size() > LISTED;
+        for (Photo photo : more ? photos.subList(0, LISTED) : photos) {
             LinearLayout row = ui.row();
             row.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
             ImageView cover = ui.cover(56, 10);
             row.addView(cover);
             CharSequence when = DateUtils.getRelativeDateTimeString(this, photo.added * 1000, DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0);
-            row.addView(ui.label(photo.folder, when.toString()), ui.size(0, Ui.WRAP, 1, 14, 0));
+            row.addView(ui.label(photo.folder, timeLeft(photo)), ui.size(0, Ui.WRAP, 1, 14, 0));
             row.addView(ui.button(getString(R.string.restore), 0, Ui.EDGE, Ui.INK, v ->
                 startActivity(TrashActivity.intent(this, new long[] {photo.id}, false))), ui.size(Ui.WRAP, ui.dp(48), 0, 10, 0));
             list.addView(row);
+            // Listedeki düğmelerin hepsi aynı okunmasın.
+            row.getChildAt(2).setContentDescription(getString(R.string.restore_which, photo.folder, when));
             list.addView(ui.line());
             background.execute(() -> {
                 Bitmap bitmap = Gallery.thumbnail(this, photo.id, 192);
                 runOnUiThread(() -> Ui.show(cover, bitmap));
             });
         }
-        TextView note = ui.text(getString(photos.isEmpty() ? R.string.trash_empty : R.string.trash_note), 14, Ui.MUTED, false);
+        String text = getString(photos.isEmpty() ? R.string.trash_empty : R.string.trash_note);
+        if (more) text = getResources().getQuantityString(R.plurals.trash_more, LISTED, LISTED) + "\n" + text;
+        TextView note = ui.text(text, 14, Ui.MUTED, false);
         note.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
         list.addView(note);
+    }
+
+    /** Çöp kutusunda tek başına bir tarih, silinme günü sanılır; bu yüzden kalan süre yazılır. */
+    private String timeLeft(Photo photo) {
+        if (photo.expires == 0) return "";
+        long day = DateUtils.DAY_IN_MILLIS / 1000;
+        long rest = photo.expires - System.currentTimeMillis() / 1000;
+        if (rest <= 0) return getString(R.string.trash_soon);
+        int days = (int) ((rest + day - 1) / day);
+        return getResources().getQuantityString(R.plurals.trash_days, days, days);
     }
 
     // Ayarlar
