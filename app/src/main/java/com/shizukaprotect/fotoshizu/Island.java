@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
+import android.view.accessibility.AccessibilityManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -74,6 +75,7 @@ final class Island {
         left.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
         head.addView(left, ui.size(Ui.WRAP, Ui.WRAP, 0, 8, 0));
         card.addView(head);
+        card.setAccessibilityPaneTitle(((TextView) words.getChildAt(0)).getText()); // ada açılınca okunur
 
         ProgressBar bar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
         bar.setProgressTintList(ColorStateList.valueOf(Ui.ACCENT));
@@ -81,6 +83,9 @@ final class Island {
         bar.setMax(1000);
         bar.setProgress(1000);
         card.addView(bar, ui.size(Ui.FILL, ui.dp(10), 0, 0, 10));
+        // Saniyede 20 kez değişir; ekran okuyucunun sözünü kesmesin.
+        left.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        bar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         LinearLayout buttons = ui.row();
         Button remove = ui.button(count == 1 ? "Sil" : "Hepsini sil", Ui.PANEL, Ui.BAD, Ui.BAD, v -> { if (ready()) actions.remove(); });
@@ -99,7 +104,7 @@ final class Island {
             left.setVisibility(View.GONE);
             bar.setVisibility(View.GONE);
         } else {
-            countDown(store.seconds() * 1000L, left, bar);
+            countDown(patience(store.seconds() * 1000), left, bar);
         }
         return cover;
     }
@@ -155,9 +160,15 @@ final class Island {
         tick.run();
     }
 
-    private void hideAfter(long millis) {
+    private void hideAfter(int millis) {
         tick = this::hide;
-        handler.postDelayed(tick, millis);
+        handler.postDelayed(tick, patience(millis));
+    }
+
+    /** Telefonun erişilebilirlik ayarında "işlem süresi" uzatılmışsa ona uyar, yoksa süre aynı kalır. */
+    private int patience(int millis) {
+        return context.getSystemService(AccessibilityManager.class).getRecommendedTimeoutMillis(
+            millis, AccessibilityManager.FLAG_CONTENT_TEXT | AccessibilityManager.FLAG_CONTENT_CONTROLS);
     }
 
     private boolean show(View view, int width) {
@@ -185,6 +196,8 @@ final class Island {
         } catch (RuntimeException e) {
             return false; // üstte gösterme izni geri alınmış
         }
+        // Haber veren küçük adanın yazısı ilk parçasıdır.
+        if (view.getAccessibilityPaneTitle() == null) view.setAccessibilityPaneTitle(((TextView) ((LinearLayout) view).getChildAt(0)).getText());
         shown = view;
         shownAt = SystemClock.uptimeMillis();
         return true;
