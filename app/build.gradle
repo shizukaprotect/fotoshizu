@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.shizukaprotect.fotoshizu'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.shizukaprotect.fotoshizu'
+        minSdk 30 // çöp kutusu (createTrashRequest) Android 11 ile geldi
+        targetSdk 34
+        versionCode buildNumber
+        versionName "0.1.${buildNumber}"
+    }
+    // İmza anahtarı depoda durmaz; GitHub'daki gizli değerlerden gelir (SECURITY.md).
+    // Anahtar yoksa derleme, o makinede üretilen geçici hata ayıklama anahtarıyla imzalanır.
+    def ownKey = System.getenv('FOTOSHIZU_KEYSTORE')
+    signingConfigs {
+        if (ownKey) own {
+            storeFile file(ownKey)
+            storePassword System.getenv('FOTOSHIZU_KEYSTORE_PASSWORD')
+            keyAlias 'fotoshizu'
+            keyPassword System.getenv('FOTOSHIZU_KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ownKey ? signingConfigs.own : signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

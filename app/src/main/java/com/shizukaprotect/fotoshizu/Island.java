@@ -1,0 +1,192 @@
+// Copyright (C) 2026 shizukaprotect
+// SPDX-License-Identifier: GPL-3.0-only
+package com.shizukaprotect.fotoshizu;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.WindowMetrics;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+/** Ön kameranın hemen altında açılan ada. Yalnızca ana iş parçacığından kullanılır. */
+final class Island {
+    interface Actions {
+        void remove();
+        void keep();
+        void oneByOne();
+        void undo();
+    }
+
+    private static final int TICK = 50;
+    /** Ada açılırken ya da içeriği değişirken parmağın altına gelen düğme basılmış sayılmasın. */
+    private static final int GUARD = 400;
+
+    private final Context context;
+    private final WindowManager windows;
+    private final Ui ui;
+    private final Store store;
+    private final Actions actions;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    private View shown;
+    private Runnable tick;
+    private long shownAt;
+
+    Island(Context service, Store store, Actions actions) {
+        Display display = service.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY);
+        context = service.createDisplayContext(display)
+            .createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null);
+        windows = context.getSystemService(WindowManager.class);
+        ui = new Ui(context);
+        this.store = store;
+        this.actions = actions;
+    }
+
+    /** Önizlemenin konacağı yeri döndürür; ada açılamadıysa null. */
+    ImageView ask(int count, boolean canSplit) {
+        LinearLayout card = ui.column();
+        card.setBackground(ui.box(Ui.BG, Ui.EDGE, 28));
+        card.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
+
+        LinearLayout head = ui.row();
+        ImageView cover = ui.cover(56, 14);
+        cover.setContentDescription("Yeni fotoğraf");
+        head.addView(cover);
+        String title = count == 1 ? "Bu fotoğraf kalsın mı?" : count + " fotoğraf kalsın mı?";
+        LinearLayout words = ui.label(title, store.forever() ? "Sen seçene kadar bekler" : "Dokunmazsan kalır");
+        head.addView(words, ui.size(0, Ui.WRAP, 1, 12, 0));
+        TextView left = ui.text("", 15, Ui.SOFT, true);
+        left.setBackground(ui.box(Ui.TINT, 0, 99));
+        left.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+        head.addView(left, ui.size(Ui.WRAP, Ui.WRAP, 0, 8, 0));
+        card.addView(head);
+
+        ProgressBar bar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setProgressTintList(ColorStateList.valueOf(Ui.ACCENT));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(Ui.MUTED));
+        bar.setMax(1000);
+        bar.setProgress(1000);
+        card.addView(bar, ui.size(Ui.FILL, ui.dp(10), 0, 0, 10));
+
+        LinearLayout buttons = ui.row();
+        Button remove = ui.button(count == 1 ? "Sil" : "Hepsini sil", Ui.PANEL, Ui.BAD, Ui.BAD, v -> { if (ready()) actions.remove(); });
+        Button keep = ui.button(count == 1 ? "Tut" : "Hepsini tut", Ui.ACCENT, 0, Ui.ON_ACCENT, v -> { if (ready()) actions.keep(); });
+        buttons.addView(remove, ui.size(0, ui.dp(50), 1, 0, 0));
+        buttons.addView(keep, ui.size(0, ui.dp(50), 1, 10, 0));
+        card.addView(buttons, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
+
+        if (canSplit) {
+            Button split = ui.button("Tek tek bak", 0, 0, Ui.SOFT, v -> { if (ready()) actions.oneByOne(); });
+            card.addView(split, ui.size(Ui.FILL, ui.dp(48), 0, 0, 4));
+        }
+
+        if (!show(card, 366)) return null;
+        if (store.forever()) {
+            left.setVisibility(View.GONE);
+            bar.setVisibility(View.GONE);
+        } else {
+            countDown(store.seconds() * 1000L, left, bar);
+        }
+        return cover;
+    }
+
+    void deleted(int count) {
+        LinearLayout pill = pill();
+        pill.addView(ui.text(count == 1 ? "Çöp kutusuna taşındı" : count + " fotoğraf çöp kutusunda", 15, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 14, 0));
+        pill.addView(ui.button("Geri al", Ui.TINT, 0, Ui.SOFT, v -> actions.undo()));
+        if (show(pill, 330)) hideAfter(4000);
+    }
+
+    void say(String message, int color) {
+        LinearLayout pill = pill();
+        TextView text = ui.text(message, 15, color, true);
+        text.setGravity(Gravity.CENTER);
+        pill.addView(text, ui.size(0, ui.dp(36), 1, 8, 0));
+        if (show(pill, 230)) hideAfter(1500);
+    }
+
+    void hide() {
+        if (tick != null) handler.removeCallbacks(tick);
+        tick = null;
+        if (shown != null) {
+            try { windows.removeViewImmediate(shown); } catch (IllegalArgumentException e) { /* zaten kalkmış */ }
+        }
+        shown = null;
+    }
+
+    private boolean ready() { return SystemClock.uptimeMillis() - shownAt > GUARD; }
+
+    private LinearLayout pill() {
+        LinearLayout pill = ui.row();
+        pill.setBackground(ui.box(Ui.BG, Ui.EDGE, 32));
+        pill.setPadding(ui.dp(8), ui.dp(7), ui.dp(8), ui.dp(7));
+        return pill;
+    }
+
+    private void countDown(long total, TextView left, ProgressBar bar) {
+        // Animasyon kullanılmaz: telefonda animasyonlar kapalıysa süre anında dolardı.
+        long end = SystemClock.uptimeMillis() + total;
+        tick = new Runnable() {
+            @Override public void run() {
+                long rest = end - SystemClock.uptimeMillis();
+                if (rest <= 0) {
+                    actions.keep();
+                    return;
+                }
+                left.setText((rest + 999) / 1000 + " sn");
+                bar.setProgress((int) (rest * 1000 / total));
+                handler.postDelayed(this, TICK);
+            }
+        };
+        tick.run();
+    }
+
+    private void hideAfter(long millis) {
+        tick = this::hide;
+        handler.postDelayed(tick, millis);
+    }
+
+    private boolean show(View view, int width) {
+        hide();
+        WindowMetrics metrics = windows.getCurrentWindowMetrics();
+        Rect bounds = metrics.getBounds();
+        int top = metrics.getWindowInsets().getInsetsIgnoringVisibility(
+            WindowInsets.Type.statusBars() | WindowInsets.Type.displayCutout()).top;
+
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+            Math.min(ui.dp(width), bounds.width() - ui.dp(16)), Ui.WRAP,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
+            PixelFormat.TRANSLUCENT);
+        int[] sides = {Gravity.LEFT, Gravity.CENTER_HORIZONTAL, Gravity.RIGHT};
+        params.gravity = Gravity.TOP | sides[store.place()];
+        params.x = store.place() == 1 ? 0 : ui.dp(8);
+        params.y = top + ui.dp(4);
+        params.setFitInsetsTypes(0); // yeri biz hesaplıyoruz
+        params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        params.setTitle("FotoShizu adası");
+        try {
+            windows.addView(view, params);
+        } catch (RuntimeException e) {
+            return false; // üstte gösterme izni geri alınmış
+        }
+        shown = view;
+        shownAt = SystemClock.uptimeMillis();
+        return true;
+    }
+}

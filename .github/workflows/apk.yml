@@ -1,0 +1,77 @@
+name: APK
+
+on:
+  workflow_dispatch: # elle çalıştırılınca sürüm de yayımlanır
+  push:
+    branches: [main]
+
+# Varsayılan olarak yalnızca okuma; yayımlama yetkisi tek bir işte vardır.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      signed: ${{ steps.pack.outputs.signed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          gradle-version: 8.7
+      - name: Derle
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          FOTOSHIZU_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/own.keystore"
+            export FOTOSHIZU_KEYSTORE="$RUNNER_TEMP/own.keystore"
+          else
+            echo "::warning::Gizli imza anahtarı yok, APK geçici anahtarla imzalanıyor. Bkz. SECURITY.md"
+          fi
+          gradle --no-daemon assembleRelease
+          rm -f "$RUNNER_TEMP/own.keystore"
+      - name: Denetle ve adlandır
+        id: pack
+        env:
+          SIGNED: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "signed=$SIGNED" >> "$GITHUB_OUTPUT"
+          mkdir apk
+          cp app/build/outputs/apk/release/app-release.apk apk/FotoShizu.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/34.* | tail -1)
+          "$tools/apksigner" verify --print-certs apk/FotoShizu.apk
+          (cd apk && sha256sum *.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: FotoShizu
+          path: apk
+
+  publish:
+    needs: build
+    # Yalnızca elle başlatılınca ve gizli anahtarla imzalanmışsa.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: FotoShizu
+          path: apk
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="0.1.$GITHUB_RUN_NUMBER"
+          gh release create "v$version" apk/* --target "$GITHUB_SHA" --title "FotoShizu $version" --notes "FotoShizu.apk dosyasını indirip kur. Android 11 ve üstü gerekir."

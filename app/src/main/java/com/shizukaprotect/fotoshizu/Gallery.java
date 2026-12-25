@@ -1,0 +1,71 @@
+// Copyright (C) 2026 shizukaprotect
+// SPDX-License-Identifier: GPL-3.0-only
+package com.shizukaprotect.fotoshizu;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.util.Size;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** MediaStore sorguları. Hepsi arka plan iş parçacığından çağrılır. */
+final class Gallery {
+    private static final String[] COLUMNS = {
+        MediaStore.MediaColumns._ID, MediaStore.MediaColumns.BUCKET_ID, MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
+        MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.DATE_ADDED
+    };
+
+    private Gallery() {}
+
+    /** Verilen andan (saniye) sonra galeriye düşenler, eskiden yeniye. */
+    static List<Photo> since(Context context, long second) {
+        Bundle query = new Bundle();
+        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, MediaStore.MediaColumns.DATE_ADDED + ">=?");
+        query.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, new String[] {String.valueOf(second)});
+        query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns._ID + " ASC");
+        return read(context, query, Integer.MAX_VALUE);
+    }
+
+    /** Çöp kutusundakiler, en son silinen önce. */
+    static List<Photo> trashed(Context context, int limit) {
+        Bundle query = new Bundle();
+        query.putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY);
+        query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns.DATE_EXPIRES + " DESC");
+        return read(context, query, limit);
+    }
+
+    /** Klasör kimliği -> adı. */
+    static Map<String, String> folders(Context context) {
+        Bundle query = new Bundle();
+        query.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, MediaStore.MediaColumns.BUCKET_DISPLAY_NAME + " ASC");
+        Map<String, String> folders = new LinkedHashMap<>();
+        for (Photo photo : read(context, query, Integer.MAX_VALUE)) folders.putIfAbsent(photo.bucket, photo.folder);
+        return folders;
+    }
+
+    static Bitmap thumbnail(Context context, long id, int size) {
+        try {
+            return context.getContentResolver().loadThumbnail(Photo.uri(id), new Size(size, size), null);
+        } catch (Exception e) {
+            return null; // önizleme olmadan da sorulabilir
+        }
+    }
+
+    private static List<Photo> read(Context context, Bundle query, int limit) {
+        List<Photo> photos = new ArrayList<>();
+        try (Cursor c = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, COLUMNS, query, null)) {
+            while (c != null && photos.size() < limit && c.moveToNext()) {
+                photos.add(new Photo(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4)));
+            }
+        } catch (RuntimeException e) {
+            return photos; // izin geri alınmış olabilir
+        }
+        return photos;
+    }
+}

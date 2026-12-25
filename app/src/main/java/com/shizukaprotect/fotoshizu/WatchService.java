@@ -1,0 +1,209 @@
+// Copyright (C) 2026 shizukaprotect
+// SPDX-License-Identifier: GPL-3.0-only
+package com.shizukaprotect.fotoshizu;
+
+import android.app.KeyguardManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.database.ContentObserver;
+import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/** Galeriyi izler, yeni fotoğraf düşünce adayı açar. */
+public final class WatchService extends Service implements Island.Actions {
+    private static final String CHANNEL = "nobet";
+    /** Bir fotoğraf galeriye düştükten en çok bu kadar saniye sonra sorulur. */
+    private static final long WINDOW = 600;
+
+    private static WatchService running;
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private HandlerThread thread;
+    private Handler worker;
+    private Store store;
+    private Island island;
+    private long startedAt;
+
+    // Yalnızca worker'da kullanılır.
+    private final Set<Long> seen = new HashSet<>();
+
+    // Yalnızca ana iş parçacığında kullanılır.
+    private final List<Photo> pending = new ArrayList<>();
+    private boolean oneByOne;
+    private long[] lastDeleted;
+
+    private final Runnable scan = this::scan;
+    private ContentObserver observer;
+    private final BroadcastReceiver unlocked = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) { ask(); }
+    };
+
+    static void start(Context context) {
+        try {
+            context.startForegroundService(new Intent(context, WatchService.class));
+        } catch (RuntimeException e) {
+            // Android arka planda başlatmaya izin vermediyse uygulama açılınca yeniden denenir.
+        }
+    }
+
+    static void stop(Context context) { context.stopService(new Intent(context, WatchService.class)); }
+
+    /** TrashActivity işini bitirince çağırır. */
+    static void finished(long[] ids, boolean trash, boolean ok) {
+        if (running != null) running.main.post(() -> { if (running != null) running.result(ids, trash, ok); });
+    }
+
+    @Override public void onCreate() {
+        super.onCreate();
+        running = this;
+        store = new Store(this);
+        island = new Island(this, store, this);
+        startedAt = System.currentTimeMillis() / 1000;
+        startForeground(1, notification());
+
+        thread = new HandlerThread("galeri");
+        thread.start();
+        worker = new Handler(thread.getLooper());
+        observer = new ContentObserver(worker) {
+            @Override public void onChange(boolean self) {
+                // Tek fotoğraf birkaç bildirim yollar; hepsi tek taramada toplanır.
+                if (!worker.hasCallbacks(scan)) worker.postDelayed(scan, 250);
+            }
+        };
+        getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, observer);
+        registerReceiver(unlocked, new IntentFilter(Intent.ACTION_USER_PRESENT));
+    }
+
+    @Override public int onStartCommand(Intent intent, int flags, int id) { return START_STICKY; }
+
+    @Override public IBinder onBind(Intent intent) { return null; }
+
+    @Override public void onDestroy() {
+        running = null;
+        getContentResolver().unregisterContentObserver(observer);
+        unregisterReceiver(unlocked);
+        thread.quitSafely();
+        main.removeCallbacksAndMessages(null);
+        island.hide();
+        super.onDestroy();
+    }
+
+    /** worker'da çalışır. */
+    private void scan() {
+        long since = Math.max(startedAt, System.currentTimeMillis() / 1000 - WINDOW);
+        List<Photo> fresh = new ArrayList<>();
+        for (Photo photo : Gallery.since(this, since)) {
+            if (seen.add(photo.id) && store.wants(photo)) fresh.add(photo);
+        }
+        if (!fresh.isEmpty()) main.post(() -> {
+            if (running != this) return;
+            pending.addAll(fresh);
+            ask();
+        });
+    }
+
+    private void ask() {
+        if (pending.isEmpty()) return;
+        // Kilit ekranının üstüne çıkılamaz; kilit açılınca sorulur.
+        if (getSystemService(KeyguardManager.class).isKeyguardLocked()) return;
+        List<Photo> asked = asked();
+        ImageView cover = island.ask(asked.size(), asked.size() > 1);
+        if (cover == null) {
+            pending.clear();
+            return;
+        }
+        long id = asked.get(asked.size() - 1).id;
+        worker.post(() -> {
+            Bitmap bitmap = Gallery.thumbnail(this, id, 256);
+            main.post(() -> Ui.show(cover, bitmap));
+        });
+    }
+
+    /** Düğmelerin geçerli olduğu fotoğraflar. */
+    private List<Photo> asked() { return new ArrayList<>(oneByOne ? pending.subList(0, 1) : pending); }
+
+    @Override public void remove() {
+        if (pending.isEmpty()) return;
+        List<Photo> asked = asked();
+        pending.removeAll(asked);
+        // Ada, etkinlik başlatılana kadar ekranda kalmalı: Android 15 bunu şart koşuyor.
+        open(Photo.ids(asked), true);
+        island.hide();
+    }
+
+    /** "Tut"a basıldı ya da süre doldu. */
+    @Override public void keep() {
+        if (pending.isEmpty()) {
+            island.hide();
+            return;
+        }
+        pending.removeAll(asked());
+        if (pending.isEmpty()) {
+            oneByOne = false;
+            island.say("Galeride kaldı", Ui.GOOD);
+        } else {
+            ask();
+        }
+    }
+
+    @Override public void oneByOne() {
+        oneByOne = true;
+        ask();
+    }
+
+    @Override public void undo() {
+        if (lastDeleted != null) open(lastDeleted, false);
+        island.hide();
+    }
+
+    private void open(long[] ids, boolean trash) {
+        try {
+            startActivity(TrashActivity.intent(this, ids, trash).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
+        } catch (RuntimeException e) {
+            finished(ids, trash, false);
+        }
+    }
+
+    private void result(long[] ids, boolean trash, boolean ok) {
+        if (ok && trash) lastDeleted = ids;
+        if (!pending.isEmpty()) {
+            ask();
+            return;
+        }
+        oneByOne = false;
+        if (!ok) island.say(trash ? "Silinmedi" : "Geri alınamadı", Ui.BAD);
+        else if (trash) island.deleted(ids.length);
+        else island.say("Geri alındı", Ui.GOOD);
+    }
+
+    private Notification notification() {
+        NotificationChannel channel = new NotificationChannel(CHANNEL, "Nöbet", NotificationManager.IMPORTANCE_LOW);
+        channel.setShowBadge(false);
+        getSystemService(NotificationManager.class).createNotificationChannel(channel);
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        return new Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setColor(Ui.ACCENT)
+            .setContentTitle("Shizu nöbette")
+            .setContentText("Yeni fotoğrafta ada açılır")
+            .setContentIntent(open)
+            .setOngoing(true)
+            .build();
+    }
+}
