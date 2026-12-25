@@ -4,6 +4,7 @@ package com.shizukaprotect.fotoshizu;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
@@ -37,6 +38,8 @@ final class Island {
     private static final int GUARD = 400;
 
     private final Context context;
+    /** Metinler servisten alınır; pencere bağlamı uygulamaya seçilen dili bilmeyebilir. */
+    private final Resources texts;
     private final WindowManager windows;
     private final Ui ui;
     private final Store store;
@@ -48,6 +51,7 @@ final class Island {
     private long shownAt;
 
     Island(Context service, Store store, Actions actions) {
+        texts = service.getResources();
         Display display = service.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY);
         context = service.createDisplayContext(display)
             .createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null);
@@ -65,10 +69,10 @@ final class Island {
 
         LinearLayout head = ui.row();
         ImageView cover = ui.cover(56, 14);
-        cover.setContentDescription("Yeni fotoğraf");
+        cover.setContentDescription(texts.getString(R.string.new_photo));
         head.addView(cover);
-        String title = count == 1 ? "Bu fotoğraf kalsın mı?" : count + " fotoğraf kalsın mı?";
-        LinearLayout words = ui.label(title, store.forever() ? "Sen seçene kadar bekler" : "Dokunmazsan kalır");
+        String title = count == 1 ? texts.getString(R.string.keep_this) : texts.getQuantityString(R.plurals.keep_these, count, count);
+        LinearLayout words = ui.label(title, texts.getString(store.forever() ? R.string.waits_for_you : R.string.kept_if_ignored));
         head.addView(words, ui.size(0, Ui.WRAP, 1, 12, 0));
         TextView left = ui.text("", 15, Ui.SOFT, true);
         left.setBackground(ui.box(Ui.TINT, 0, 99));
@@ -88,14 +92,14 @@ final class Island {
         bar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         LinearLayout buttons = ui.row();
-        Button remove = ui.button(count == 1 ? "Sil" : "Hepsini sil", Ui.PANEL, Ui.BAD, Ui.BAD, v -> { if (ready()) actions.remove(); });
-        Button keep = ui.button(count == 1 ? "Tut" : "Hepsini tut", Ui.ACCENT, 0, Ui.ON_ACCENT, v -> { if (ready()) actions.keep(); });
+        Button remove = ui.button(texts.getString(count == 1 ? R.string.delete : R.string.delete_all), Ui.PANEL, Ui.BAD, Ui.BAD, v -> { if (ready()) actions.remove(); });
+        Button keep = ui.button(texts.getString(count == 1 ? R.string.keep : R.string.keep_all), Ui.ACCENT, 0, Ui.ON_ACCENT, v -> { if (ready()) actions.keep(); });
         buttons.addView(remove, ui.size(0, ui.dp(50), 1, 0, 0));
         buttons.addView(keep, ui.size(0, ui.dp(50), 1, 10, 0));
         card.addView(buttons, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
 
         if (canSplit) {
-            Button split = ui.button("Tek tek bak", 0, 0, Ui.SOFT, v -> { if (ready()) actions.oneByOne(); });
+            Button split = ui.button(texts.getString(R.string.one_by_one), 0, 0, Ui.SOFT, v -> { if (ready()) actions.oneByOne(); });
             card.addView(split, ui.size(Ui.FILL, ui.dp(48), 0, 0, 4));
         }
 
@@ -111,8 +115,8 @@ final class Island {
 
     void deleted(int count) {
         LinearLayout pill = pill();
-        pill.addView(ui.text(count == 1 ? "Çöp kutusuna taşındı" : count + " fotoğraf çöp kutusunda", 15, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 14, 0));
-        pill.addView(ui.button("Geri al", Ui.TINT, 0, Ui.SOFT, v -> actions.undo()));
+        pill.addView(ui.text(count == 1 ? texts.getString(R.string.trashed) : texts.getQuantityString(R.plurals.trashed_many, count, count), 15, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 14, 0));
+        pill.addView(ui.button(texts.getString(R.string.undo), Ui.TINT, 0, Ui.SOFT, v -> actions.undo()));
         if (show(pill, 330)) hideAfter(4000);
     }
 
@@ -152,7 +156,7 @@ final class Island {
                     actions.keep();
                     return;
                 }
-                left.setText((rest + 999) / 1000 + " sn");
+                left.setText(texts.getString(R.string.seconds, (rest + 999) / 1000));
                 bar.setProgress((int) (rest * 1000 / total));
                 handler.postDelayed(this, TICK);
             }
@@ -190,7 +194,7 @@ final class Island {
         params.y = top + ui.dp(4);
         params.setFitInsetsTypes(0); // yeri biz hesaplıyoruz
         params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-        params.setTitle("FotoShizu adası");
+        params.setTitle(texts.getString(R.string.island_window));
         try {
             windows.addView(view, params);
         } catch (RuntimeException e) {

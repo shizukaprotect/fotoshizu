@@ -18,7 +18,8 @@ Bazen çekilen gereksiz fotoğraflar ve galerinin çöplüğe dönmesi canınız
 Galeriye yeni bir fotoğraf düştüğünde ekranın üstünde **küçük bir ada** açılır: **Sil** ya da **Tut**. Galeriye girmeden
 karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 
-> **Erken sürüm.** Uygulama farklı telefonlarda düzenli olarak denenmedi. Arayüz şimdilik yalnızca Türkçe.
+> **Erken sürüm.** Uygulama farklı telefonlarda düzenli olarak denenmedi. Arayüz Türkçe ve İngilizce; telefonun
+> diline uyar, Android 13 ve üstünde uygulama ayarlarından ayrıca seçilebilir.
 
 <a id="ekranlar"></a>
 

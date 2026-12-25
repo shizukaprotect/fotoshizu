@@ -70,7 +70,8 @@ final class Gallery {
         List<Photo> photos = new ArrayList<>();
         try (Cursor c = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, COLUMNS, query, null)) {
             while (c != null && photos.size() < limit && c.moveToNext()) {
-                photos.add(new Photo(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4)));
+                String folder = c.isNull(2) ? context.getString(R.string.gallery) : c.getString(2);
+                photos.add(new Photo(c.getLong(0), c.getString(1), folder, c.getString(3), c.getLong(4)));
             }
         } catch (RuntimeException e) {
             return photos; // izin geri alınmış olabilir

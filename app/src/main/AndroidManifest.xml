@@ -20,6 +20,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="FotoShizu"
+        android:localeConfig="@xml/locales"
         android:theme="@style/App">
 
         <activity

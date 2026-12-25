@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Varsayılan dil Türkçe. Yeni metin eklerken values-en içindekini de ekle. -->
+<resources>
+    <!-- Ada -->
+    <string name="new_photo">Yeni fotoğraf</string>
+    <!-- "one" bazı dillerde 21 gibi sayıları da kapsar; tek fotoğrafın metni bu yüzden ayrıdır. -->
+    <string name="keep_this">Bu fotoğraf kalsın mı?</string>
+    <plurals name="keep_these">
+        <item quantity="one">%d fotoğraf kalsın mı?</item>
+        <item quantity="other">%d fotoğraf kalsın mı?</item>
+    </plurals>
+    <string name="waits_for_you">Sen seçene kadar bekler</string>
+    <string name="kept_if_ignored">Dokunmazsan kalır</string>
+    <string name="seconds">%d sn</string>
+    <string name="delete">Sil</string>
+    <string name="delete_all">Hepsini sil</string>
+    <string name="keep">Tut</string>
+    <string name="keep_all">Hepsini tut</string>
+    <string name="one_by_one">Tek tek bak</string>
+    <string name="trashed">Çöp kutusuna taşındı</string>
+    <plurals name="trashed_many">
+        <item quantity="one">%d fotoğraf çöp kutusunda</item>
+        <item quantity="other">%d fotoğraf çöp kutusunda</item>
+    </plurals>
+    <string name="undo">Geri al</string>
+    <string name="kept">Galeride kaldı</string>
+    <string name="not_deleted">Silinmedi</string>
+    <string name="not_restored">Geri alınamadı</string>
+    <string name="restored">Geri alındı</string>
+    <string name="island_window">FotoShizu adası</string>
+
+    <!-- Bildirim -->
+    <string name="channel">Nöbet</string>
+
+    <!-- Ana sayfa -->
+    <string name="photos">Fotoğraflar</string>
+    <string name="settings">Ayarlar</string>
+    <string name="permissions">İzinler</string>
+    <string name="state_on">● Açık</string>
+    <string name="state_off">● Kapalı</string>
+    <string name="shizu_awake">Shizu uyanık</string>
+    <string name="shizu_asleep">Shizu uyuyor</string>
+    <string name="on_watch">Shizu nöbette</string>
+    <string name="on_watch_note">Yeni fotoğrafta ada açılır</string>
+    <string name="asleep_note">Yeni fotoğraf gelse de ada açılmaz</string>
+    <string name="power">Adayı aç veya kapat</string>
+    <string name="in_trash">Çöp kutusundakiler</string>
+    <string name="restore">Geri al</string>
+    <string name="trash_empty">Çöp kutusu boş.</string>
+    <string name="trash_note">Android çöp kutusundakileri 30 gün sonra kalıcı olarak siler.</string>
+    <string name="gallery">Galeri</string>
+
+    <!-- Ayarlar -->
+    <string name="access_button">İzinler ve kısıtlamalar</string>
+    <string name="wait_time">Bekleme süresi</string>
+    <string name="wait_time_seconds">Bekleme süresi, saniye</string>
+    <string name="no_limit">Süresiz</string>
+    <string name="wait_forever">Ben seçene kadar bekle</string>
+    <string name="source_title">Hangi görsellerde açılsın?</string>
+    <string name="source_all">Galeriye düşen her görsel</string>
+    <string name="source_all_note">İndirilenler ve ekran görüntüleri dahil</string>
+    <string name="source_camera">Yalnızca kamerayla çekilenler</string>
+    <string name="source_camera_note">Hangi kamera uygulaması olursa olsun</string>
+    <string name="source_folders">Klasör klasör seç</string>
+    <string name="source_folders_note">Örneğin Camera açık, WhatsApp kapalı</string>
+    <string name="no_folders">Galeride klasör bulunamadı</string>
+    <string name="folders_title">Ada hangi klasörlerde açılsın?</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="place_title">Adanın yeri</string>
+    <string name="left">Sol</string>
+    <string name="center">Orta</string>
+    <string name="right">Sağ</string>
+    <string name="place_note">Ön kameran neredeyse orayı seç.</string>
+
+    <!-- İzinler -->
+    <string name="access_title">Birkaç izin, sonra hazırız</string>
+    <string name="access_note">Uygulamanın internet izni yok, fotoğrafların telefonundan çıkmaz.</string>
+    <string name="photos_permission">Fotoğrafları okuma</string>
+    <string name="photos_why">Şart. \"Tümüne izin ver\"i seç</string>
+    <string name="overlay_permission">Üstte gösterme</string>
+    <string name="overlay_why">Şart. Adayı gösterebilmek için</string>
+    <string name="media_permission">Medya yönetimi</string>
+    <string name="media_why">Her silmede onay sormamak için</string>
+    <string name="notifications_permission">Bildirim</string>
+    <string name="notifications_why">Nöbette olduğunu görmen için</string>
+    <string name="limits_title">Kısıtlamaları kapat</string>
+    <string name="battery_limit">Pil kısıtlaması</string>
+    <string name="battery_why">Arka planda kapanmasın diye</string>
+    <string name="unused_limit">Kullanılmayınca duraklatma</string>
+    <string name="unused_why">Uygulama ayarlarında \"Kullanılmıyorsa duraklat\"ı kapat</string>
+    <string name="grey_title">İzin düğmesi gri mi?</string>
+    <string name="grey_note">Uygulama ayarlarını aç, sağ üstteki üç noktaya dokun ve \"Kısıtlanmış ayarlara izin ver\"i seç. Sonra buraya dön.</string>
+    <string name="open_app_settings">Uygulama ayarlarını aç</string>
+    <string name="done">Tamam</string>
+    <string name="start_watching">Nöbeti başlat</string>
+    <string name="required_first">Önce şart olan izinleri ver</string>
+    <string name="granted">✓ Tamam</string>
+    <string name="turn_on">Aç</string>
+    <string name="allow_all_needed">\"Tümüne izin ver\" seçilmeden yeni fotoğrafları göremem</string>
+</resources>

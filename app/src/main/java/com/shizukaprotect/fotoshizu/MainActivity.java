@@ -102,10 +102,10 @@ public final class MainActivity extends Activity {
         ImageView icon = ui.cover(30, 9);
         icon.setImageResource(R.mipmap.ic_launcher);
         header.addView(icon);
-        String[] titles = {"FotoShizu", "Ayarlar", "İzinler"};
+        String[] titles = {"FotoShizu", getString(R.string.settings), getString(R.string.permissions)};
         header.addView(ui.text(titles[page], 19, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 10, 0));
         boolean on = watching();
-        TextView state = ui.text(on ? "● Açık" : "● Kapalı", 14, on ? Ui.GOOD : Ui.MUTED, true);
+        TextView state = ui.text(getString(on ? R.string.state_on : R.string.state_off), 14, on ? Ui.GOOD : Ui.MUTED, true);
         state.setBackground(ui.box(Ui.WELL, Ui.LINE, 99));
         state.setPadding(ui.dp(12), ui.dp(5), ui.dp(12), ui.dp(5));
         header.addView(state);
@@ -116,7 +116,7 @@ public final class MainActivity extends Activity {
         LinearLayout tabs = ui.row();
         tabs.setBackgroundColor(Ui.PANEL);
         tabs.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), ui.dp(6));
-        String[] names = {"Fotoğraflar", "Ayarlar"};
+        String[] names = {getString(R.string.photos), getString(R.string.settings)};
         for (int i = 0; i < names.length; i++) {
             int target = i;
             boolean here = page == i || (i == SETTINGS && page == ACCESS);
@@ -134,14 +134,14 @@ public final class MainActivity extends Activity {
         LinearLayout hero = ui.panel(18);
         ImageView shizu = new ImageView(this);
         shizu.setImageResource(on ? R.drawable.shizu : R.drawable.shizu_uyuyor);
-        shizu.setContentDescription(on ? "Shizu uyanık" : "Shizu uyuyor");
+        shizu.setContentDescription(getString(on ? R.string.shizu_awake : R.string.shizu_asleep));
         LinearLayout.LayoutParams size = ui.size(ui.dp(250), ui.dp(90), 0, 0, 0);
         size.gravity = Gravity.CENTER_HORIZONTAL;
         hero.addView(shizu, size);
 
         LinearLayout row = ui.row();
-        row.addView(ui.label(on ? "Shizu nöbette" : "Shizu uyuyor", on ? "Yeni fotoğrafta ada açılır" : "Yeni fotoğraf gelse de ada açılmaz"), ui.size(0, Ui.WRAP, 1, 0, 0));
-        Switch power = ui.toggle("Adayı aç veya kapat", on);
+        row.addView(ui.label(getString(on ? R.string.on_watch : R.string.shizu_asleep), getString(on ? R.string.on_watch_note : R.string.asleep_note)), ui.size(0, Ui.WRAP, 1, 0, 0));
+        Switch power = ui.toggle(getString(R.string.power), on);
         power.setOnCheckedChangeListener((view, checked) -> {
             store.on(checked);
             if (!checked) WatchService.stop(this);
@@ -152,7 +152,7 @@ public final class MainActivity extends Activity {
         hero.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
         body.addView(hero);
 
-        body.addView(ui.text("Çöp kutusundakiler", 15, Ui.MUTED, true), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 22));
+        body.addView(ui.text(getString(R.string.in_trash), 15, Ui.MUTED, true), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 22));
         LinearLayout list = ui.panel(0);
         body.addView(list, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
         background.execute(() -> {
@@ -169,7 +169,7 @@ public final class MainActivity extends Activity {
             row.addView(cover);
             CharSequence when = DateUtils.getRelativeDateTimeString(this, photo.added * 1000, DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0);
             row.addView(ui.label(photo.folder, when.toString()), ui.size(0, Ui.WRAP, 1, 14, 0));
-            row.addView(ui.button("Geri al", 0, Ui.EDGE, Ui.INK, v ->
+            row.addView(ui.button(getString(R.string.restore), 0, Ui.EDGE, Ui.INK, v ->
                 startActivity(TrashActivity.intent(this, new long[] {photo.id}, false))), ui.size(Ui.WRAP, ui.dp(48), 0, 10, 0));
             list.addView(row);
             list.addView(ui.line());
@@ -178,7 +178,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(() -> Ui.show(cover, bitmap));
             });
         }
-        TextView note = ui.text(photos.isEmpty() ? "Çöp kutusu boş." : "Android çöp kutusundakileri 30 gün sonra kalıcı olarak siler.", 14, Ui.MUTED, false);
+        TextView note = ui.text(getString(photos.isEmpty() ? R.string.trash_empty : R.string.trash_note), 14, Ui.MUTED, false);
         note.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
         list.addView(note);
     }
@@ -189,20 +189,20 @@ public final class MainActivity extends Activity {
         body.addView(time());
         body.addView(source(), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 16));
         body.addView(place(), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 16));
-        Button access = ui.button("İzinler ve kısıtlamalar", Ui.PANEL, Ui.EDGE, Ui.INK, v -> go(ACCESS));
+        Button access = ui.button(getString(R.string.access_button), Ui.PANEL, Ui.EDGE, Ui.INK, v -> go(ACCESS));
         body.addView(access, ui.size(Ui.FILL, ui.dp(56), 0, 0, 16));
     }
 
     private View time() {
         LinearLayout panel = ui.panel(18);
         LinearLayout head = ui.row();
-        head.addView(ui.text("Bekleme süresi", 17, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 0, 0));
+        head.addView(ui.text(getString(R.string.wait_time), 17, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 0, 0));
         TextView value = ui.text("", 22, Ui.SOFT, true);
         head.addView(value);
         panel.addView(head);
 
         SeekBar bar = new SeekBar(this);
-        bar.setContentDescription("Bekleme süresi, saniye");
+        bar.setContentDescription(getString(R.string.wait_time_seconds));
         bar.setMin(2);
         bar.setMax(30);
         bar.setProgress(store.seconds());
@@ -211,7 +211,7 @@ public final class MainActivity extends Activity {
         panel.addView(bar, ui.size(Ui.FILL, ui.dp(48), 0, 0, 4));
 
         Runnable refresh = () -> {
-            value.setText(store.forever() ? "Süresiz" : store.seconds() + " sn");
+            value.setText(store.forever() ? getString(R.string.no_limit) : getString(R.string.seconds, store.seconds()));
             bar.setEnabled(!store.forever());
         };
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -224,8 +224,8 @@ public final class MainActivity extends Activity {
         });
 
         LinearLayout row = ui.row();
-        row.addView(ui.text("Ben seçene kadar bekle", 16, Ui.INK, false), ui.size(0, Ui.WRAP, 1, 0, 0));
-        Switch forever = ui.toggle("Ben seçene kadar bekle", store.forever());
+        row.addView(ui.text(getString(R.string.wait_forever), 16, Ui.INK, false), ui.size(0, Ui.WRAP, 1, 0, 0));
+        Switch forever = ui.toggle(getString(R.string.wait_forever), store.forever());
         forever.setOnCheckedChangeListener((view, checked) -> {
             store.forever(checked);
             refresh.run();
@@ -238,11 +238,11 @@ public final class MainActivity extends Activity {
 
     private View source() {
         LinearLayout panel = ui.panel(18);
-        panel.addView(ui.text("Hangi görsellerde açılsın?", 17, Ui.INK, true));
+        panel.addView(ui.text(getString(R.string.source_title), 17, Ui.INK, true));
         String[][] choices = {
-            {Store.ALL, "Galeriye düşen her görsel", "İndirilenler ve ekran görüntüleri dahil"},
-            {Store.CAMERA, "Yalnızca kamerayla çekilenler", "Hangi kamera uygulaması olursa olsun"},
-            {Store.FOLDERS, "Klasör klasör seç", "Örneğin Camera açık, WhatsApp kapalı"}
+            {Store.ALL, getString(R.string.source_all), getString(R.string.source_all_note)},
+            {Store.CAMERA, getString(R.string.source_camera), getString(R.string.source_camera_note)},
+            {Store.FOLDERS, getString(R.string.source_folders), getString(R.string.source_folders_note)}
         };
         for (String[] choice : choices) {
             boolean picked = store.source().equals(choice[0]);
@@ -269,7 +269,7 @@ public final class MainActivity extends Activity {
 
     private void folders(Map<String, String> folders) {
         if (folders.isEmpty()) {
-            Toast.makeText(this, "Galeride klasör bulunamadı", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.no_folders), Toast.LENGTH_SHORT).show();
             return;
         }
         List<String> ids = new ArrayList<>(folders.keySet());
@@ -277,20 +277,20 @@ public final class MainActivity extends Activity {
         boolean[] open = new boolean[ids.size()];
         for (int i = 0; i < open.length; i++) open[i] = !muted.contains(ids.get(i));
         new AlertDialog.Builder(this)
-            .setTitle("Ada hangi klasörlerde açılsın?")
+            .setTitle(getString(R.string.folders_title))
             .setMultiChoiceItems(folders.values().toArray(new String[0]), open, (dialog, which, checked) -> {
                 if (checked) muted.remove(ids.get(which)); else muted.add(ids.get(which));
             })
-            .setPositiveButton("Kaydet", (dialog, which) -> store.muted(muted))
-            .setNegativeButton("Vazgeç", null)
+            .setPositiveButton(getString(R.string.save), (dialog, which) -> store.muted(muted))
+            .setNegativeButton(getString(R.string.cancel), null)
             .show();
     }
 
     private View place() {
         LinearLayout panel = ui.panel(18);
-        panel.addView(ui.text("Adanın yeri", 17, Ui.INK, true));
+        panel.addView(ui.text(getString(R.string.place_title), 17, Ui.INK, true));
         LinearLayout row = ui.row();
-        String[] names = {"Sol", "Orta", "Sağ"};
+        String[] names = {getString(R.string.left), getString(R.string.center), getString(R.string.right)};
         for (int i = 0; i < names.length; i++) {
             int target = i;
             boolean here = store.place() == i;
@@ -302,40 +302,40 @@ public final class MainActivity extends Activity {
             row.addView(button, ui.size(0, ui.dp(48), 1, i == 0 ? 0 : 6, 0));
         }
         panel.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 12));
-        panel.addView(ui.text("Ön kameran neredeyse orayı seç.", 14, Ui.MUTED, false), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
+        panel.addView(ui.text(getString(R.string.place_note), 14, Ui.MUTED, false), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
         return panel;
     }
 
     // İzinler
 
     private void access(LinearLayout body) {
-        body.addView(ui.text("Birkaç izin, sonra hazırız", 24, Ui.INK, true));
-        body.addView(ui.text("Uygulamanın internet izni yok, fotoğrafların telefonundan çıkmaz.", 16, Ui.MUTED, false), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 6));
+        body.addView(ui.text(getString(R.string.access_title), 24, Ui.INK, true));
+        body.addView(ui.text(getString(R.string.access_note), 16, Ui.MUTED, false), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 6));
 
         LinearLayout needed = ui.panel(0);
-        permission(needed, "Fotoğrafları okuma", "Şart. \"Tümüne izin ver\"i seç", Access.photos(this), this::askPhotos);
-        permission(needed, "Üstte gösterme", "Şart. Adayı gösterebilmek için", Access.overlay(this), () -> open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+        permission(needed, getString(R.string.photos_permission), getString(R.string.photos_why), Access.photos(this), this::askPhotos);
+        permission(needed, getString(R.string.overlay_permission), getString(R.string.overlay_why), Access.overlay(this), () -> open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
         if (Build.VERSION.SDK_INT >= 31) {
-            permission(needed, "Medya yönetimi", "Her silmede onay sormamak için", Access.media(this), () -> open(Settings.ACTION_REQUEST_MANAGE_MEDIA));
+            permission(needed, getString(R.string.media_permission), getString(R.string.media_why), Access.media(this), () -> open(Settings.ACTION_REQUEST_MANAGE_MEDIA));
         }
         if (Build.VERSION.SDK_INT >= 33) {
-            permission(needed, "Bildirim", "Nöbette olduğunu görmen için", Access.notifications(this), () -> requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 2));
+            permission(needed, getString(R.string.notifications_permission), getString(R.string.notifications_why), Access.notifications(this), () -> requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 2));
         }
         body.addView(needed, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 16));
 
-        body.addView(ui.text("Kısıtlamaları kapat", 15, Ui.MUTED, true), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 22));
+        body.addView(ui.text(getString(R.string.limits_title), 15, Ui.MUTED, true), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 22));
         LinearLayout limits = ui.panel(0);
-        permission(limits, "Pil kısıtlaması", "Arka planda kapanmasın diye", Access.battery(this), () -> open(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS));
-        permission(limits, "Kullanılmayınca duraklatma", "Uygulama ayarlarında \"Kullanılmıyorsa duraklat\"ı kapat", Access.unrestricted(this), this::details);
+        permission(limits, getString(R.string.battery_limit), getString(R.string.battery_why), Access.battery(this), () -> open(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS));
+        permission(limits, getString(R.string.unused_limit), getString(R.string.unused_why), Access.unrestricted(this), this::details);
         body.addView(limits, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
 
         LinearLayout help = ui.panel(16);
-        help.addView(ui.label("İzin düğmesi gri mi?", "Uygulama ayarlarını aç, sağ üstteki üç noktaya dokun ve \"Kısıtlanmış ayarlara izin ver\"i seç. Sonra buraya dön."));
-        help.addView(ui.button("Uygulama ayarlarını aç", 0, Ui.EDGE, Ui.INK, v -> details()), ui.size(Ui.FILL, ui.dp(48), 0, 0, 12));
+        help.addView(ui.label(getString(R.string.grey_title), getString(R.string.grey_note)));
+        help.addView(ui.button(getString(R.string.open_app_settings), 0, Ui.EDGE, Ui.INK, v -> details()), ui.size(Ui.FILL, ui.dp(48), 0, 0, 12));
         body.addView(help, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 16));
 
         boolean ready = Access.ready(this);
-        Button start = ui.button(ready ? (store.on() ? "Tamam" : "Nöbeti başlat") : "Önce şart olan izinleri ver", ready ? Ui.ACCENT : Ui.PANEL, ready ? 0 : Ui.LINE, ready ? Ui.ON_ACCENT : Ui.MUTED, v -> {
+        Button start = ui.button(getString(ready ? (store.on() ? R.string.done : R.string.start_watching) : R.string.required_first), ready ? Ui.ACCENT : Ui.PANEL, ready ? 0 : Ui.LINE, ready ? Ui.ON_ACCENT : Ui.MUTED, v -> {
             store.on(true);
             WatchService.start(this);
             go(HOME);
@@ -349,8 +349,8 @@ public final class MainActivity extends Activity {
         LinearLayout row = ui.row();
         row.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         row.addView(ui.label(name, why), ui.size(0, Ui.WRAP, 1, 0, 0));
-        if (granted) row.addView(ui.text("✓ Tamam", 15, Ui.GOOD, true), ui.size(Ui.WRAP, Ui.WRAP, 0, 12, 0));
-        else row.addView(ui.button("Aç", Ui.TINT, Ui.ACCENT, Ui.SOFT, v -> ask.run()), ui.size(Ui.WRAP, ui.dp(48), 0, 12, 0));
+        if (granted) row.addView(ui.text(getString(R.string.granted), 15, Ui.GOOD, true), ui.size(Ui.WRAP, Ui.WRAP, 0, 12, 0));
+        else row.addView(ui.button(getString(R.string.turn_on), Ui.TINT, Ui.ACCENT, Ui.SOFT, v -> ask.run()), ui.size(Ui.WRAP, ui.dp(48), 0, 12, 0));
         list.addView(row);
     }
 
@@ -364,7 +364,7 @@ public final class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {
         super.onRequestPermissionsResult(request, names, results);
         if (request == 1 && names.length > 0 && !Access.photos(this)) {
-            Toast.makeText(this, "\"Tümüne izin ver\" seçilmeden yeni fotoğrafları göremem", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.allow_all_needed), Toast.LENGTH_LONG).show();
             // Android bir daha sormuyorsa izin yalnızca uygulama ayarlarından açılır.
             if (!shouldShowRequestPermissionRationale(Access.photoPermission())) details();
         }
