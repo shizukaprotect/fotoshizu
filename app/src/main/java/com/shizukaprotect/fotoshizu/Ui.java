@@ -69,7 +69,14 @@ final class Ui {
     }
 
     Button button(String label, int fill, int stroke, int ink, View.OnClickListener action) {
-        Button button = new Button(context);
+        Button button = new Button(context) {
+            /** Verilen yükseklik en az yüksekliktir: büyük yazı boyutunda ikinci satır kesilmesin. */
+            @Override protected void onMeasure(int width, int height) {
+                super.onMeasure(width, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                boolean fixed = MeasureSpec.getMode(height) == MeasureSpec.EXACTLY;
+                if (fixed && getMeasuredHeight() < MeasureSpec.getSize(height)) super.onMeasure(width, height);
+            }
+        };
         button.setText(label);
         button.setAllCaps(false);
         button.setTextSize(16);
