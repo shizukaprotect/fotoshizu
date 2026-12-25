@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stopped_title">Stopped watching</string>
+    <string name="stopped_text">A permission was turned off, so the island cannot open. Tap to fix it.</string>
+</resources>

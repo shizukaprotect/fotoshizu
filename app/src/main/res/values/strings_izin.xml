@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stopped_title">Nöbet durdu</string>
+    <string name="stopped_text">Bir izin kapanmış, ada açılamıyor. Düzeltmek için dokun.</string>
+</resources>
