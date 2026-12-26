@@ -14,6 +14,11 @@
     <string name="seconds">%d sn</string>
     <string name="delete">Sil</string>
     <string name="delete_all">Hepsini sil</string>
+    <plurals name="delete_these">
+        <item quantity="one">%d fotoğrafı sil</item>
+        <item quantity="other">%d fotoğrafı sil</item>
+    </plurals>
+    <string name="tap_again">Silmek için bir daha dokun</string>
     <string name="keep">Tut</string>
     <string name="keep_all">Hepsini tut</string>
     <string name="one_by_one">Tek tek bak</string>

@@ -42,6 +42,8 @@ public final class WatchService extends Service implements Island.Actions {
     private Store store;
     private Island island;
     private long startedAt;
+    /** Kaçıncı soru. Ada yenilendiyse eskisinin önizlemeleri boşuna yüklenmez. */
+    private volatile int round;
 
     // Yalnızca worker'da kullanılır.
     private final Set<Long> seen = new HashSet<>();
@@ -170,18 +172,24 @@ public final class WatchService extends Service implements Island.Actions {
             return;
         }
         asked = new ArrayList<>(oneByOne ? pending.subList(0, 1) : pending);
-        ImageView cover = island.ask(asked.size(), asked.size() > 1);
-        if (cover == null) {
+        List<ImageView> covers = island.ask(asked.size(), asked.size() > 1);
+        if (covers == null) {
             pending.clear();
             asked = new ArrayList<>();
             oneByOne = false;
             return;
         }
-        long id = asked.get(asked.size() - 1).id;
-        worker.post(() -> {
-            Bitmap bitmap = Gallery.thumbnail(this, id, 256);
-            main.post(() -> Ui.show(cover, bitmap));
-        });
+        int turn = round + 1;
+        round = turn;
+        for (int i = 0; i < covers.size(); i++) {
+            long id = asked.get(asked.size() - 1 - i).id;
+            ImageView cover = covers.get(i);
+            worker.post(() -> {
+                if (turn != round) return;
+                Bitmap bitmap = Gallery.thumbnail(this, id, 256);
+                main.post(() -> Ui.show(cover, bitmap));
+            });
+        }
     }
 
     /** Sorulan fotoğraflar karara bağlandı. */

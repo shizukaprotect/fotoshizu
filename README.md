@@ -42,7 +42,7 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 
 - **Works with any camera.** The app watches the gallery, not the camera, so it does not matter which app saves the photo.
 - **Hard to delete by mistake.** When time runs out the photo stays. Deleted photos go to the Android trash and can be restored for 30 days.
-- **Several photos at once.** They share one island: delete all, keep all or go through them one by one.
+- **Several photos at once.** They share one island: delete all, keep all or go through them one by one. With more than five, *Delete all* needs a second tap.
 
 **Settings**
 

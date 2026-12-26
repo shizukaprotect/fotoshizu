@@ -12,6 +12,11 @@
     <string name="seconds">%d s</string>
     <string name="delete">Delete</string>
     <string name="delete_all">Delete all</string>
+    <plurals name="delete_these">
+        <item quantity="one">Delete %d photo</item>
+        <item quantity="other">Delete %d photos</item>
+    </plurals>
+    <string name="tap_again">Tap again to delete</string>
     <string name="keep">Keep</string>
     <string name="keep_all">Keep all</string>
     <string name="one_by_one">Go one by one</string>
