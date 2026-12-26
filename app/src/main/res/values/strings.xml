@@ -48,6 +48,19 @@
     <string name="restore">Geri al</string>
     <!-- Yalnızca ekran okuyucu: klasör, fotoğrafın galeriye düştüğü an. -->
     <string name="restore_which">Geri al: %1$s, %2$s</string>
+    <!-- Yalnızca ekran okuyucu: klasör, fotoğrafın galeriye düştüğü an. -->
+    <string name="delete_which">Kalıcı olarak sil: %1$s, %2$s</string>
+    <string name="empty_trash">Boşalt</string>
+    <string name="empty_trash_long">Çöp kutusunu boşalt</string>
+    <string name="delete_forever_one">Bu fotoğraf kalıcı olarak silinsin mi?</string>
+    <plurals name="delete_forever">
+        <item quantity="one">%d fotoğraf kalıcı olarak silinsin mi?</item>
+        <item quantity="other">%d fotoğraf kalıcı olarak silinsin mi?</item>
+    </plurals>
+    <string name="delete_forever_note">Geri alınamaz.</string>
+    <string name="delete_forever_all_note">Başka uygulamalarla çöp kutusuna atılan fotoğraflar da silinir. Geri alınamaz.</string>
+    <string name="delete_forever_yes">Kalıcı olarak sil</string>
+    <string name="delete_failed">Fotoğraflar silinemedi</string>
     <string name="trash_empty">Çöp kutusu boş.</string>
     <string name="trash_note">Android çöp kutusundakileri 30 gün sonra kalıcı olarak siler.</string>
     <plurals name="trash_days">
@@ -56,8 +69,8 @@
     </plurals>
     <string name="trash_soon">Birazdan silinir</string>
     <plurals name="trash_more">
-        <item quantity="one">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca sıradaki listeye gelir.</item>
-        <item quantity="other">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca sıradaki listeye gelir.</item>
+        <item quantity="one">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca ya da silince sıradaki listeye gelir.</item>
+        <item quantity="other">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca ya da silince sıradaki listeye gelir.</item>
     </plurals>
     <string name="gallery">Galeri</string>
 

@@ -101,7 +101,7 @@ APK'yı yalnızca bu deponun Sürümler sayfasından indir. İmza parmak izi [`S
 
 - **İnternet izni yok.** Uygulama fotoğraflarını hiçbir yere gönderemez.
 - **Hesap, reklam ve izleme yok.**
-- **Kalıcı silme yok.** Uygulama fotoğrafı yalnızca çöp kutusuna taşır. Çöp kutusunu Android 30 gün sonra boşaltır.
+- **Sormadan kalıcı silmez.** Ada fotoğrafı yalnızca çöp kutusuna taşır. Çöp kutusunu Android 30 gün sonra boşaltır; beklemek istemezsen ana sayfadan tek tek silebilir ya da hepsini boşaltabilirsin.
 
 <a id="gelistirme"></a>
 
@@ -118,7 +118,7 @@ gradle assembleRelease
 | `WatchService` | Galeriyi izler, adayı açar |
 | `Island` | Ada ve geri sayım |
 | `TrashActivity` | Çöp kutusuna taşır, geri alır |
-| `MainActivity` | Ana sayfa, ayarlar ve izinler |
+| `MainActivity` | Ana sayfa, çöp kutusu, ayarlar ve izinler |
 | `Gallery` | Galeri sorguları |
 
 `main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca

@@ -46,6 +46,19 @@
     <string name="restore">Restore</string>
     <!-- Yalnızca ekran okuyucu: klasör, fotoğrafın galeriye düştüğü an. -->
     <string name="restore_which">Restore: %1$s, %2$s</string>
+    <!-- Yalnızca ekran okuyucu: klasör, fotoğrafın galeriye düştüğü an. -->
+    <string name="delete_which">Delete permanently: %1$s, %2$s</string>
+    <string name="empty_trash">Empty</string>
+    <string name="empty_trash_long">Empty the trash</string>
+    <string name="delete_forever_one">Delete this photo permanently?</string>
+    <plurals name="delete_forever">
+        <item quantity="one">Delete %d photo permanently?</item>
+        <item quantity="other">Delete %d photos permanently?</item>
+    </plurals>
+    <string name="delete_forever_note">This cannot be undone.</string>
+    <string name="delete_forever_all_note">Photos that other apps moved to the trash are deleted too. This cannot be undone.</string>
+    <string name="delete_forever_yes">Delete permanently</string>
+    <string name="delete_failed">The photos could not be deleted</string>
     <string name="trash_empty">The trash is empty.</string>
     <string name="trash_note">Android permanently deletes items in the trash after 30 days.</string>
     <plurals name="trash_days">
@@ -54,8 +67,8 @@
     </plurals>
     <string name="trash_soon">Deleted soon</string>
     <plurals name="trash_more">
-        <item quantity="one">Only the last %d deleted photo is shown. Restore one and the next one appears.</item>
-        <item quantity="other">Only the last %d deleted photos are shown. Restore one and the next one appears.</item>
+        <item quantity="one">Only the last %d deleted photo is shown. Restore or delete one and the next one appears.</item>
+        <item quantity="other">Only the last %d deleted photos are shown. Restore or delete one and the next one appears.</item>
     </plurals>
     <string name="gallery">Gallery</string>
 

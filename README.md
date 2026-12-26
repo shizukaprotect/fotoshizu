@@ -98,7 +98,7 @@ Download the APK only from this repository's Releases page. The signing fingerpr
 
 - **No internet permission.** The app cannot send your photos anywhere.
 - **No account, ads or tracking.**
-- **No permanent deletion.** The app only moves photos to the trash, which Android empties after 30 days.
+- **Never deletes permanently without asking.** The island only moves photos to the trash, which Android empties after 30 days. If you don't want to wait, delete them one by one or empty the trash from the home screen.
 
 <a id="development"></a>
 
@@ -115,7 +115,7 @@ gradle assembleRelease
 | `WatchService` | Watches the gallery, opens the island |
 | `Island` | The island and its countdown |
 | `TrashActivity` | Moves to the trash, restores |
-| `MainActivity` | Home, settings and permissions |
+| `MainActivity` | Home, trash, settings and permissions |
 | `Gallery` | Gallery queries |
 
 GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and
