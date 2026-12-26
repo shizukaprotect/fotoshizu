@@ -21,7 +21,8 @@ import java.util.Set;
 final class Gallery {
     private static final String[] COLUMNS = {
         MediaStore.MediaColumns._ID, MediaStore.MediaColumns.BUCKET_ID, MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
-        MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.DATE_ADDED
+        MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.DATE_ADDED,
+        MediaStore.MediaColumns.DATE_EXPIRES
     };
 
     /** Dosyası, galeriye düşmesinden en az bu kadar saniye önce yazılmış fotoğraf yeni sayılmaz. */
@@ -99,7 +100,7 @@ final class Gallery {
         try (Cursor c = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, COLUMNS, query, null)) {
             while (c != null && photos.size() < limit && c.moveToNext()) {
                 String folder = c.isNull(2) ? context.getString(R.string.gallery) : c.getString(2);
-                photos.add(new Photo(c.getLong(0), c.getString(1), folder, c.getString(3), c.getLong(4)));
+                photos.add(new Photo(c.getLong(0), c.getString(1), folder, c.getString(3), c.getLong(4), c.getLong(5)));
             }
         } catch (RuntimeException e) {
             return photos; // izin geri alınmış olabilir

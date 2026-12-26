@@ -57,8 +57,19 @@
     <string name="power">Adayı aç veya kapat</string>
     <string name="in_trash">Çöp kutusundakiler</string>
     <string name="restore">Geri al</string>
+    <!-- Yalnızca ekran okuyucu: klasör, fotoğrafın galeriye düştüğü an. -->
+    <string name="restore_which">Geri al: %1$s, %2$s</string>
     <string name="trash_empty">Çöp kutusu boş.</string>
     <string name="trash_note">Android çöp kutusundakileri 30 gün sonra kalıcı olarak siler.</string>
+    <plurals name="trash_days">
+        <item quantity="one">%d gün sonra silinir</item>
+        <item quantity="other">%d gün sonra silinir</item>
+    </plurals>
+    <string name="trash_soon">Birazdan silinir</string>
+    <plurals name="trash_more">
+        <item quantity="one">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca sıradaki listeye gelir.</item>
+        <item quantity="other">Yalnızca en son silinen %d fotoğraf görünüyor. Birini geri alınca sıradaki listeye gelir.</item>
+    </plurals>
     <string name="gallery">Galeri</string>
 
     <!-- Ayarlar -->

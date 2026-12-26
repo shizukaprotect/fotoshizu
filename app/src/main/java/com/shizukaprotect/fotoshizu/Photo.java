@@ -13,13 +13,16 @@ final class Photo {
     final long id;
     final String bucket, folder, path;
     final long added; // saniye
+    /** Çöp kutusundaysa Android'in kalıcı sileceği an, saniye. */
+    final long expires;
 
-    Photo(long id, String bucket, String folder, String path, long added) {
+    Photo(long id, String bucket, String folder, String path, long added, long expires) {
         this.id = id;
         this.bucket = bucket == null ? "" : bucket;
         this.folder = folder;
         this.path = path == null ? "" : path;
         this.added = added;
+        this.expires = expires;
     }
 
     Uri uri() { return uri(id); }
