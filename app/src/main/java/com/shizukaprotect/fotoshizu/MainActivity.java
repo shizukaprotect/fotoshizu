@@ -5,12 +5,14 @@ package com.shizukaprotect.fotoshizu;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.format.DateUtils;
 import android.view.Gravity;
@@ -34,6 +36,8 @@ public final class MainActivity extends Activity {
     private static final int HOME = 0, SETTINGS = 1, ACCESS = 2;
     /** Ana sayfada gösterilen en çok çöp kutusu fotoğrafı. */
     private static final int LISTED = 30;
+    /** Android'in tek istekte kabul ettiği en çok fotoğraf. */
+    private static final int REQUEST_LIMIT = 2000;
 
     private final ExecutorService background = Executors.newSingleThreadExecutor();
     private Ui ui;
@@ -154,12 +158,23 @@ public final class MainActivity extends Activity {
         hero.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
         body.addView(hero);
 
-        body.addView(ui.text(getString(R.string.in_trash), 15, Ui.MUTED, true), ui.size(Ui.FILL, Ui.WRAP, 0, 0, 22));
+        LinearLayout head = ui.row();
+        head.setMinimumHeight(ui.dp(48)); // düğme sonradan gelince liste kaymasın
+        head.addView(ui.text(getString(R.string.in_trash), 15, Ui.MUTED, true), ui.size(0, Ui.WRAP, 1, 0, 0));
+        Button empty = ui.button(getString(R.string.empty_trash), 0, Ui.EDGE, Ui.BAD, v -> emptyTrash());
+        empty.setContentDescription(getString(R.string.empty_trash_long));
+        empty.setVisibility(View.GONE);
+        head.addView(empty, ui.size(Ui.WRAP, ui.dp(48), 0, 10, 0));
+        body.addView(head, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
         LinearLayout list = ui.panel(0);
         body.addView(list, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
         background.execute(() -> {
             List<Photo> photos = Gallery.trashed(this, LISTED + 1); // fazladan biri: gösterilmeyen var mı
-            runOnUiThread(() -> { if (!isDestroyed()) trash(list, photos); });
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                if (!photos.isEmpty()) empty.setVisibility(View.VISIBLE);
+                trash(list, photos);
+            });
         });
     }
 
@@ -171,12 +186,19 @@ public final class MainActivity extends Activity {
             ImageView cover = ui.cover(56, 10);
             row.addView(cover);
             CharSequence when = DateUtils.getRelativeDateTimeString(this, photo.added * 1000, DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0);
-            row.addView(ui.label(photo.folder, timeLeft(photo)), ui.size(0, Ui.WRAP, 1, 14, 0));
-            row.addView(ui.button(getString(R.string.restore), 0, Ui.EDGE, Ui.INK, v ->
-                startActivity(TrashActivity.intent(this, new long[] {photo.id}, false))), ui.size(Ui.WRAP, ui.dp(48), 0, 10, 0));
-            list.addView(row);
+            Button restore = ui.button(getString(R.string.restore), 0, Ui.EDGE, Ui.INK, v ->
+                startActivity(TrashActivity.intent(this, new long[] {photo.id}, false)));
+            Button delete = ui.button(getString(R.string.delete), 0, Ui.EDGE, Ui.BAD, v -> confirmDelete(List.of(photo), false));
             // Listedeki düğmelerin hepsi aynı okunmasın.
-            row.getChildAt(2).setContentDescription(getString(R.string.restore_which, photo.folder, when));
+            restore.setContentDescription(getString(R.string.restore_which, photo.folder, when));
+            delete.setContentDescription(getString(R.string.delete_which, photo.folder, when));
+            LinearLayout buttons = ui.row();
+            buttons.addView(restore, ui.size(0, ui.dp(48), 1, 0, 0));
+            buttons.addView(delete, ui.size(0, ui.dp(48), 1, 8, 0));
+            LinearLayout side = ui.label(photo.folder, timeLeft(photo));
+            side.addView(buttons, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 8));
+            row.addView(side, ui.size(0, Ui.WRAP, 1, 14, 0));
+            list.addView(row);
             list.addView(ui.line());
             background.execute(() -> {
                 Bitmap bitmap = Gallery.thumbnail(this, photo.id, 192);
@@ -198,6 +220,42 @@ public final class MainActivity extends Activity {
         if (rest <= 0) return getString(R.string.trash_soon);
         int days = (int) ((rest + day - 1) / day);
         return getResources().getQuantityString(R.plurals.trash_days, days, days);
+    }
+
+    private void emptyTrash() {
+        background.execute(() -> {
+            // Listede görünmeyenler de sayılsın diye çöp kutusuna yeniden bakılır.
+            List<Photo> photos = Gallery.trashed(this, REQUEST_LIMIT);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (photos.isEmpty()) draw();
+                else confirmDelete(photos, true);
+            });
+        });
+    }
+
+    /** Medya yönetimi izni varken Android kalıcı silmede de onay istemez; bu yüzden burada hep sorulur. */
+    private void confirmDelete(List<Photo> photos, boolean all) {
+        int count = photos.size();
+        new AlertDialog.Builder(this)
+            .setTitle(count == 1 ? getString(R.string.delete_forever_one) : getResources().getQuantityString(R.plurals.delete_forever, count, count))
+            .setMessage(getString(all ? R.string.delete_forever_all_note : R.string.delete_forever_note))
+            .setPositiveButton(getString(R.string.delete_forever_yes), (dialog, which) -> deleteForever(photos))
+            .setNegativeButton(getString(R.string.cancel), null)
+            .show();
+    }
+
+    private void deleteForever(List<Photo> photos) {
+        try {
+            List<Uri> uris = new ArrayList<>();
+            for (Photo photo : photos) uris.add(Photo.uri(photo.id));
+            PendingIntent request = MediaStore.createDeleteRequest(getContentResolver(), uris);
+            // Bitince onResume listeyi yeniler; silinmeyen kaldıysa listede görünür.
+            startIntentSenderForResult(request.getIntentSender(), 3, null, 0, 0, 0);
+        } catch (Exception e) {
+            Toast.makeText(this, getString(R.string.delete_failed), Toast.LENGTH_LONG).show();
+            draw();
+        }
     }
 
     // Ayarlar
