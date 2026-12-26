@@ -31,6 +31,7 @@ final class Island {
         void keep();
         void oneByOne();
         void undo();
+        void forget();
     }
 
     private static final int TICK = 50;
@@ -113,19 +114,21 @@ final class Island {
         return cover;
     }
 
-    void deleted(int count) {
+    /** Süresi dolunca "Geri al" teklifi biter; yeni fotoğraf araya girerse teklif sonraya kalır. */
+    void deleted(String message) {
         LinearLayout pill = pill();
-        pill.addView(ui.text(count == 1 ? texts.getString(R.string.trashed) : texts.getQuantityString(R.plurals.trashed_many, count, count), 15, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 14, 0));
+        pill.addView(ui.text(message, 15, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 14, 0));
         pill.addView(ui.button(texts.getString(R.string.undo), Ui.TINT, 0, Ui.SOFT, v -> actions.undo()));
-        if (show(pill, 330)) hideAfter(4000);
+        if (show(pill, 330)) hideAfter(4000, actions::forget);
     }
 
     void say(String message, int color) {
         LinearLayout pill = pill();
         TextView text = ui.text(message, 15, color, true);
         text.setGravity(Gravity.CENTER);
-        pill.addView(text, ui.size(0, ui.dp(36), 1, 8, 0));
-        if (show(pill, 230)) hideAfter(1500);
+        text.setMinHeight(ui.dp(36)); // uzun yazı ikinci satıra geçebilir
+        pill.addView(text, ui.size(0, Ui.WRAP, 1, 8, 0));
+        if (show(pill, 230)) hideAfter(1500, () -> {});
     }
 
     void hide() {
@@ -164,8 +167,11 @@ final class Island {
         tick.run();
     }
 
-    private void hideAfter(int millis) {
-        tick = this::hide;
+    private void hideAfter(int millis, Runnable then) {
+        tick = () -> {
+            hide();
+            then.run();
+        };
         handler.postDelayed(tick, patience(millis));
     }
 

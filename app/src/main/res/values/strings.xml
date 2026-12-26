@@ -24,8 +24,14 @@
     </plurals>
     <string name="undo">Geri al</string>
     <string name="kept">Galeride kaldı</string>
-    <string name="not_deleted">Silinmedi</string>
-    <string name="not_restored">Geri alınamadı</string>
+    <plurals name="not_deleted">
+        <item quantity="one">%d fotoğraf silinmedi</item>
+        <item quantity="other">%d fotoğraf silinmedi</item>
+    </plurals>
+    <plurals name="not_restored">
+        <item quantity="one">%d fotoğraf geri alınamadı</item>
+        <item quantity="other">%d fotoğraf geri alınamadı</item>
+    </plurals>
     <string name="restored">Geri alındı</string>
     <string name="island_window">FotoShizu adası</string>
 
