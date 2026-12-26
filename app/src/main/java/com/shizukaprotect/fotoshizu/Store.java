@@ -36,6 +36,10 @@ final class Store {
     Set<String> muted() { return new HashSet<>(prefs.getStringSet("muted", new HashSet<>())); }
     void muted(Set<String> value) { prefs.edit().putStringSet("muted", new HashSet<>(value)).apply(); }
 
+    /** Sorulmuş ya da sorulacak, henüz karara bağlanmamış fotoğrafların kimlikleri, virgülle ayrılmış. */
+    String waiting() { return prefs.getString("waiting", ""); }
+    void waiting(String value) { prefs.edit().putString("waiting", value).apply(); }
+
     boolean wants(Photo photo) {
         switch (source()) {
             case CAMERA: return photo.fromCamera();
