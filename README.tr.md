@@ -115,6 +115,7 @@ APK'yı yalnızca bu deponun Sürümler sayfasından indir. İmza parmak izi [`S
 JDK 17, Android SDK 34 ve Gradle 8.7 ile:
 
 ```sh
+gradle testDebugUnitTest   # testler, telefon gerekmez
 gradle assembleRelease
 ```
 

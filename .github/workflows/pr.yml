@@ -27,6 +27,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           gradle-version: 8.7
+      - name: Test
+        run: gradle --no-daemon testDebugUnitTest # telefon gerekmez, Robolectric ile çalışır
       - name: Derle
         run: gradle --no-daemon assembleRelease # anahtar yok: geçici hata ayıklama anahtarıyla imzalanır
       - name: Denetle

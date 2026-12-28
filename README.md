@@ -112,6 +112,7 @@ Download the APK only from this repository's Releases page. The signing fingerpr
 With JDK 17, Android SDK 34 and Gradle 8.7:
 
 ```sh
+gradle testDebugUnitTest   # tests, no phone needed
 gradle assembleRelease
 ```
 
