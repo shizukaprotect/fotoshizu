@@ -87,6 +87,26 @@ final class Gallery {
         return folders;
     }
 
+    /** Temizlikte sorulacaklar: favoriler ve çöp kutusundakiler dışında bütün fotoğraflar. */
+    static List<Sieve.Item> items(Context context) {
+        Bundle query = new Bundle();
+        query.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, MediaStore.MediaColumns.IS_FAVORITE + "=0");
+        List<Sieve.Item> items = new ArrayList<>();
+        String[] columns = {
+            MediaStore.MediaColumns._ID, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_TAKEN,
+            MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.BUCKET_DISPLAY_NAME
+        };
+        try (Cursor c = context.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, columns, query, null)) {
+            while (c != null && c.moveToNext()) {
+                long when = c.getLong(2) > 0 ? c.getLong(2) : c.getLong(3) * 1000; // çekim anı yazmayan görseller var
+                items.add(new Sieve.Item(c.getLong(0), c.getLong(1), when, c.isNull(4) ? context.getString(R.string.gallery) : c.getString(4)));
+            }
+        } catch (RuntimeException e) {
+            return items; // izin geri alınmış olabilir
+        }
+        return items;
+    }
+
     static Bitmap thumbnail(Context context, long id, int size) {
         try {
             return context.getContentResolver().loadThumbnail(Photo.uri(id), new Size(size, size), null);

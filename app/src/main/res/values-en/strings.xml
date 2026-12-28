@@ -83,6 +83,35 @@
     </plurals>
     <string name="gallery">Gallery</string>
 
+    <!-- Temizlik -->
+    <string name="clean_title">Sort out old photos</string>
+    <string name="clean_note">Asks about the photos in your gallery one by one. Favourites are left out.</string>
+    <string name="clean_start">Start</string>
+    <plurals name="clean_left">
+        <item quantity="one">%d photo left</item>
+        <item quantity="other">%d photos left</item>
+    </plurals>
+    <string name="clean_mixed">Mixed</string>
+    <string name="clean_oldest">Oldest first</string>
+    <string name="clean_largest">Largest first</string>
+    <string name="clean_loading">Looking through the gallery…</string>
+    <string name="clean_done">You have seen them all</string>
+    <string name="clean_done_note">Photos you kept are not asked about again.</string>
+    <string name="clean_again">Ask about kept photos again</string>
+    <!-- %2$s: total size of the files -->
+    <plurals name="clean_move">
+        <item quantity="one">Move %1$d photo to trash (%2$s)</item>
+        <item quantity="other">Move %1$d photos to trash (%2$s)</item>
+    </plurals>
+    <string name="clean_move_short">Move to trash</string>
+    <plurals name="clean_leave">
+        <item quantity="one">%d photo you picked is still in the gallery</item>
+        <item quantity="other">%d photos you picked are still in the gallery</item>
+    </plurals>
+    <string name="clean_leave_note">Photos in the trash can be restored for 30 days.</string>
+    <string name="clean_leave_yes">Leave without moving</string>
+    <string name="clean_failed">The photos could not be moved</string>
+
     <!-- Ayarlar -->
     <string name="access_button">Permissions and restrictions</string>
     <string name="wait_time">Waiting time</string>
