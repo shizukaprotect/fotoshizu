@@ -31,8 +31,34 @@ android {
         }
     }
     lint { checkReleaseBuilds false }
+    testOptions {
+        unitTests {
+            includeAndroidResources true
+            all {
+                testLogging { events 'failed'; exceptionFormat 'full' }
+                dependsOn 'androidJars'
+                systemProperty 'robolectric.offline', 'true'
+                systemProperty 'robolectric.dependency.dir', layout.buildDirectory.dir('android-jars').get().asFile.path
+            }
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+// Robolectric'in Android sürümleri. Testler indirmesin diye Gradle bir kez indirir ve önbelleğe alır.
+// Her sürüm ayrı çözülür; birlikte çözülseydi Gradle yalnızca en yenisini tutardı.
+tasks.register('androidJars', Sync) {
+    for (version in ['11-robolectric-6757853-i7', '14-robolectric-10818077-i7', '15-robolectric-12650502-i7']) {
+        from configurations.detachedConfiguration(dependencies.create("org.robolectric:android-all-instrumented:$version")).setTransitive(false)
+    }
+    into layout.buildDirectory.dir('android-jars')
+}
+
+// Yalnızca testlerde: APK'ya hiçbir kütüphane girmez.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
 }
