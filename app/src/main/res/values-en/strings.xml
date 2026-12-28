@@ -112,6 +112,35 @@
     <string name="clean_leave_yes">Leave without moving</string>
     <string name="clean_failed">The photos could not be moved</string>
 
+    <!-- Benzer fotoğraflar -->
+    <string name="similar_title">Similar photos</string>
+    <string name="similar_start">Find similar ones</string>
+    <string name="similar_searching">Looking for similar photos</string>
+    <string name="similar_searching_note">This is worked out on your phone. The first search can take a few minutes, later ones are short.</string>
+    <!-- %1$d: looked at, %2$d: all -->
+    <string name="similar_progress">Looked at %1$d of %2$d photos</string>
+    <string name="similar_enough">Show what was found</string>
+    <plurals name="similar_left">
+        <item quantity="one">%d group left</item>
+        <item quantity="other">%d groups left</item>
+    </plurals>
+    <plurals name="similar_ask">
+        <item quantity="one">This %d photo looks alike</item>
+        <item quantity="other">These %d photos look very alike</item>
+    </plurals>
+    <string name="similar_ask_note">Which one stays? Tap the ones to keep.</string>
+    <string name="similar_largest">%s · largest</string>
+    <string name="similar_stays">✓ Stays</string>
+    <string name="similar_pick">Pick what stays</string>
+    <plurals name="similar_drop">
+        <item quantity="one">Pick out the other photo</item>
+        <item quantity="other">Pick out the other %d photos</item>
+    </plurals>
+    <string name="similar_keep_all">Keep all</string>
+    <string name="similar_done">No similar photos to ask about</string>
+    <string name="similar_done_note">Favourites and screenshots are left out. Groups you decided on are not asked about again.</string>
+    <string name="similar_again">Ask about decided groups again</string>
+
     <!-- Ayarlar -->
     <string name="access_button">Permissions and restrictions</string>
     <string name="wait_time">Waiting time</string>

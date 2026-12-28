@@ -2,14 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.shizukaprotect.fotoshizu;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.PendingIntent;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.text.format.DateUtils;
 import android.text.format.Formatter;
 import android.view.MotionEvent;
@@ -17,69 +12,27 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
-/**
- * Galeride birikmiş fotoğrafları tek tek sorar. "Sil" yalnızca ayırır: ayrılanlar, kullanıcı alttaki düğmeye
- * dokununca topluca çöp kutusuna taşınır. Ekran kapanırsa ayrılanlar galeride kalır.
- */
-public final class CleanActivity extends Activity {
-    /** Android'in tek istekte kabul ettiği en çok fotoğraf. */
-    private static final int REQUEST_LIMIT = 2000;
+/** Galeride birikmiş fotoğrafları tek tek sorar. */
+public final class CleanActivity extends TidyActivity {
     private static final int PREVIEW = 1080;
 
-    private final ExecutorService background = Executors.newSingleThreadExecutor();
     private final Sieve sieve = new Sieve();
-    private Ui ui;
-    private Store store;
-    private LinearLayout root;
     private Set<Long> kept;
-    private long[] asked = {};
-    private boolean ready, leaving;
+    private boolean ready;
     /** Ekrandaki fotoğraf; arka plandaki iş parçacığı da okur. */
     private volatile long shown;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        ui = new Ui(this);
-        store = new Store(this);
         kept = store.kept();
-        root = ui.column();
-        root.setBackgroundColor(Ui.BG);
-        setContentView(root);
         fill();
     }
 
-    @Override protected void onDestroy() {
-        background.shutdownNow();
-        super.onDestroy();
-    }
-
-    @Override public void onBackPressed() {
-        if (sieve.count() == 0) {
-            super.onBackPressed();
-            return;
-        }
-        int count = sieve.count();
-        new AlertDialog.Builder(this)
-            .setTitle(getResources().getQuantityString(R.plurals.clean_leave, count, count))
-            .setMessage(getString(R.string.clean_leave_note))
-            .setPositiveButton(getString(R.string.clean_move_short), (dialog, which) -> {
-                leaving = true;
-                move();
-            })
-            .setNegativeButton(getString(R.string.clean_leave_yes), (dialog, which) -> finish())
-            .setNeutralButton(getString(R.string.cancel), null)
-            .show();
-    }
+    @Override Basket basket() { return sieve; }
 
     private void fill() {
         ready = false;
@@ -96,15 +49,10 @@ public final class CleanActivity extends Activity {
         });
     }
 
-    private void draw() {
+    @Override void draw() {
         root.removeAllViews();
-        LinearLayout header = ui.row();
-        header.setBackgroundColor(Ui.PANEL);
-        header.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-        header.addView(ui.text(getString(R.string.clean_title), 19, Ui.INK, true), ui.size(0, Ui.WRAP, 1, 0, 0));
         int left = sieve.left();
-        if (ready && left > 0) header.addView(ui.text(getResources().getQuantityString(R.plurals.clean_left, left, left), 14, Ui.MUTED, true));
-        root.addView(header);
+        root.addView(header(getString(R.string.clean_title), ready && left > 0 ? getResources().getQuantityString(R.plurals.clean_left, left, left) : null));
         root.addView(ui.line());
 
         LinearLayout body = ui.column();
@@ -181,20 +129,6 @@ public final class CleanActivity extends Activity {
         body.addView(new View(this), new LinearLayout.LayoutParams(Ui.FILL, 0, 1));
     }
 
-    /** Geri al ve çöp kutusuna taşı. Yerleri hep dolu durur ki ilk karardan sonra düğmeler kaymasın. */
-    private void decided(LinearLayout body) {
-        int count = sieve.count();
-        LinearLayout row = ui.row();
-        Button undo = ui.button(getString(R.string.undo), 0, Ui.EDGE, Ui.INK, v -> undo());
-        undo.setVisibility(sieve.canUndo() ? View.VISIBLE : View.INVISIBLE);
-        row.addView(undo, ui.size(Ui.WRAP, ui.dp(52), 0, 0, 0));
-        String size = Formatter.formatShortFileSize(this, sieve.bytes());
-        Button move = ui.button(count == 0 ? "" : getResources().getQuantityString(R.plurals.clean_move, count, count, size), Ui.TINT, Ui.ACCENT, Ui.SOFT, v -> move());
-        move.setVisibility(count == 0 ? View.INVISIBLE : View.VISIBLE);
-        row.addView(move, ui.size(0, ui.dp(52), 1, 10, 0));
-        body.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 10));
-    }
-
     private void decide(boolean keep) {
         Sieve.Item item = sieve.current();
         if (item == null) return;
@@ -208,49 +142,8 @@ public final class CleanActivity extends Activity {
         draw();
     }
 
-    private void undo() {
-        if (!sieve.canUndo()) return;
+    @Override void takeBack() {
         if (kept.remove(sieve.undo().id)) store.kept(kept);
-        draw();
-    }
-
-    private void move() {
-        asked = sieve.ids(REQUEST_LIMIT);
-        try {
-            List<Uri> uris = new ArrayList<>();
-            for (long id : asked) uris.add(Photo.uri(id));
-            PendingIntent request = MediaStore.createTrashRequest(getContentResolver(), uris, true);
-            startIntentSenderForResult(request.getIntentSender(), 1, null, 0, 0, 0);
-        } catch (Exception e) {
-            leaving = false;
-            Toast.makeText(this, getString(R.string.clean_failed), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    @Override protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (result != RESULT_OK) { // onaylanmadı: ayrılanlar olduğu gibi durur
-            leaving = false;
-            return;
-        }
-        long[] ids = asked;
-        background.execute(() -> {
-            // Android, bazı fotoğrafları taşıyamasa da isteği başarılı bildirir. Sonuca galeriden bakılır.
-            Set<Long> found = Gallery.found(this, ids, true);
-            Set<Long> moved = new HashSet<>();
-            for (long id : ids) if (found == null || found.contains(id)) moved.add(id);
-            runOnUiThread(() -> { if (!isDestroyed()) moved(ids.length, moved); });
-        });
-    }
-
-    private void moved(int count, Set<Long> done) {
-        sieve.moved(done);
-        int failed = count - done.size();
-        String text = failed > 0 ? getResources().getQuantityString(R.plurals.not_deleted, failed, failed)
-            : count == 1 ? getString(R.string.trashed) : getResources().getQuantityString(R.plurals.trashed_many, count, count);
-        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
-        if (leaving && sieve.count() == 0) finish();
-        leaving = false;
         draw();
     }
 

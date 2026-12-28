@@ -49,20 +49,27 @@ final class Store {
     void order(int value) { prefs.edit().putInt("order", value).apply(); }
 
     /** Temizlikte "Tut" denenlerin kimlikleri; bir daha sorulmazlar. Çok uzarsa en eskiler unutulur. */
-    Set<Long> kept() {
-        Set<Long> kept = new LinkedHashSet<>();
-        for (String id : prefs.getString("kept", "").split(",")) if (!id.isEmpty()) kept.add(Long.parseLong(id));
-        return kept;
+    Set<Long> kept() { return ids("kept"); }
+    void kept(Set<Long> value) { ids("kept", value); }
+
+    /** Benzerler arasından kalanların kimlikleri; aynı grup bir daha sorulmaz. */
+    Set<Long> compared() { return ids("compared"); }
+    void compared(Set<Long> value) { ids("compared", value); }
+
+    private Set<Long> ids(String name) {
+        Set<Long> ids = new LinkedHashSet<>();
+        for (String id : prefs.getString(name, "").split(",")) if (!id.isEmpty()) ids.add(Long.parseLong(id));
+        return ids;
     }
 
-    void kept(Set<Long> value) {
+    private void ids(String name, Set<Long> value) {
         for (Iterator<Long> oldest = value.iterator(); value.size() > KEPT; ) {
             oldest.next();
             oldest.remove();
         }
         StringBuilder text = new StringBuilder();
         for (long id : value) text.append(text.length() == 0 ? "" : ",").append(id);
-        prefs.edit().putString("kept", text.toString()).apply();
+        prefs.edit().putString(name, text.toString()).apply();
     }
 
     boolean wants(Photo photo) {

@@ -50,6 +50,7 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 **Eski fotoğraflar**
 
 - **Tek tek ayıkla.** Galeride birikenler karışık, önce eskiler ya da önce büyükler sırasıyla sorulur. Sağa kaydırınca kalır, sola kaydırınca ayrılır. Ayırdıkların, sen *çöpe taşı*'ya dokunana kadar galeride durur.
+- **Benzerleri bul.** Aynı karenin kopyalarını ve arka arkaya çekilmiş benzer fotoğrafları yan yana gösterir, hangisinin kalacağını sorar. Hiçbiri baştan silinecek diye işaretli gelmez. Hesap telefonda yapılır; favorilere ve ekran görüntülerine bakılmaz.
 - **Tuttukların bir daha sorulmaz,** favorilerin hiç sorulmaz.
 
 **Ayarlar**
@@ -136,6 +137,7 @@ gradle assembleRelease
 | `TrashActivity` | Çöp kutusuna taşır, geri alır |
 | `MainActivity` | Ana sayfa, çöp kutusu, ayarlar ve izinler |
 | `CleanActivity`, `Sieve` | Eski fotoğrafları ayıklama |
+| `SimilarActivity`, `Twins`, `Look` | Benzer fotoğrafları bulma ve sorma |
 | `Gallery` | Galeri sorguları |
 
 `main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca

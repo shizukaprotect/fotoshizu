@@ -237,7 +237,7 @@ public class CleanActivityTest {
 
     /** Arka plan işleri sırayla yürür: sona eklenen iş bitince öncekiler de bitmiştir. */
     private void waitForBackground() throws Exception {
-        java.lang.reflect.Field field = CleanActivity.class.getDeclaredField("background");
+        java.lang.reflect.Field field = TidyActivity.class.getDeclaredField("background");
         field.setAccessible(true);
         ((ExecutorService) field.get(screen)).submit(() -> { }).get(10, TimeUnit.SECONDS);
         idle();

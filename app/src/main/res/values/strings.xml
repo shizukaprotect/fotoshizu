@@ -114,6 +114,35 @@
     <string name="clean_leave_yes">Taşımadan çık</string>
     <string name="clean_failed">Fotoğraflar taşınamadı</string>
 
+    <!-- Benzer fotoğraflar -->
+    <string name="similar_title">Benzer fotoğraflar</string>
+    <string name="similar_start">Benzerleri bul</string>
+    <string name="similar_searching">Benzer fotoğraflar aranıyor</string>
+    <string name="similar_searching_note">Hesap bu telefonda yapılır. İlk arama birkaç dakika sürebilir, sonrakiler kısadır.</string>
+    <!-- %1$d: bakılan, %2$d: hepsi -->
+    <string name="similar_progress">%1$d / %2$d fotoğrafa bakıldı</string>
+    <string name="similar_enough">Bulunanlara bak</string>
+    <plurals name="similar_left">
+        <item quantity="one">%d grup kaldı</item>
+        <item quantity="other">%d grup kaldı</item>
+    </plurals>
+    <plurals name="similar_ask">
+        <item quantity="one">Bu %d fotoğraf çok benziyor</item>
+        <item quantity="other">Bu %d fotoğraf çok benziyor</item>
+    </plurals>
+    <string name="similar_ask_note">Hangisi kalsın? Kalacaklara dokun.</string>
+    <string name="similar_largest">%s · en büyüğü</string>
+    <string name="similar_stays">✓ Kalacak</string>
+    <string name="similar_pick">Kalacakları seç</string>
+    <plurals name="similar_drop">
+        <item quantity="one">Diğer %d fotoğrafı ayır</item>
+        <item quantity="other">Diğer %d fotoğrafı ayır</item>
+    </plurals>
+    <string name="similar_keep_all">Hepsi kalsın</string>
+    <string name="similar_done">Sorulacak benzer fotoğraf yok</string>
+    <string name="similar_done_note">Favorilere ve ekran görüntülerine bakılmaz. Karar verdiğin gruplar bir daha sorulmaz.</string>
+    <string name="similar_again">Karar verdiklerimi yeniden sor</string>
+
     <!-- Ayarlar -->
     <string name="access_button">İzinler ve kısıtlamalar</string>
     <string name="wait_time">Bekleme süresi</string>

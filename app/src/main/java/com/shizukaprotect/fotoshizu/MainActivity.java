@@ -164,6 +164,10 @@ public final class MainActivity extends Activity {
             if (Access.photos(this)) startActivity(new Intent(this, CleanActivity.class));
             else go(ACCESS);
         }), ui.size(Ui.FILL, ui.dp(48), 0, 0, 12));
+        clean.addView(ui.button(getString(R.string.similar_start), 0, Ui.EDGE, Ui.INK, v -> {
+            if (Access.photos(this)) startActivity(new Intent(this, SimilarActivity.class));
+            else go(ACCESS);
+        }), ui.size(Ui.FILL, ui.dp(48), 0, 0, 10));
         body.addView(clean, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
 
         LinearLayout head = ui.row();

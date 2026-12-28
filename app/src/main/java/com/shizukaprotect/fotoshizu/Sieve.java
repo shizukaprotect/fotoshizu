@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Random;
 
 /** Eski fotoğrafların sırası ve verilen kararlar. Hiçbir dosyaya dokunmaz: ayrılanları taşımak CleanActivity'nin işidir. */
-final class Sieve {
+final class Sieve implements Basket {
     static final int MIXED = 0, OLDEST = 1, LARGEST = 2;
 
     static final class Item {
@@ -56,7 +56,7 @@ final class Sieve {
         dropped.put(item.id, item);
     }
 
-    boolean canUndo() { return next > settled; }
+    @Override public boolean canUndo() { return next > settled; }
 
     /** Son kararı geri alır ve o fotoğrafı yeniden sıraya koyar. */
     Item undo() {
@@ -65,24 +65,22 @@ final class Sieve {
         return item;
     }
 
-    int count() { return dropped.size(); }
+    @Override public int count() { return dropped.size(); }
 
-    long bytes() {
+    @Override public long bytes() {
         long sum = 0;
         for (Item item : dropped.values()) sum += item.bytes;
         return sum;
     }
 
-    /** Ayrılanlardan en çok bu kadarının kimliği. */
-    long[] ids(int most) {
+    @Override public long[] ids(int most) {
         long[] ids = new long[Math.min(most, dropped.size())];
         int i = 0;
         for (long id : dropped.keySet()) if (i < ids.length) ids[i++] = id;
         return ids;
     }
 
-    /** Çöp kutusuna taşınanlar listeden çıkar; buradan geri alınamazlar. */
-    void moved(Collection<Long> ids) {
+    @Override public void moved(Collection<Long> ids) {
         dropped.keySet().removeAll(ids);
         settled = next;
     }
