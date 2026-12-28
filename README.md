@@ -44,6 +44,11 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 - **Hard to delete by mistake.** When time runs out the photo stays. Deleted photos go to the Android trash and can be restored for 30 days.
 - **Several photos at once.** They share one island: delete all, keep all or go through them one by one. With more than five, *Delete all* needs a second tap.
 
+**Old photos**
+
+- **Sort them out one by one.** What has piled up in the gallery is asked in mixed order, oldest first or largest first. Swipe right to keep, left to set aside. Photos you set aside stay in the gallery until you tap *Move to trash*.
+- **Kept photos are not asked about again,** and favourites are never asked about.
+
 **Settings**
 
 - **Waiting time:** 2-30 seconds, or until you choose.
@@ -116,6 +121,7 @@ gradle assembleRelease
 | `Island` | The island and its countdown |
 | `TrashActivity` | Moves to the trash, restores |
 | `MainActivity` | Home, trash, settings and permissions |
+| `CleanActivity`, `Sieve` | Sorting out old photos |
 | `Gallery` | Gallery queries |
 
 GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and

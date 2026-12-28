@@ -85,6 +85,35 @@
     </plurals>
     <string name="gallery">Galeri</string>
 
+    <!-- Temizlik -->
+    <string name="clean_title">Eski fotoğrafları ayıkla</string>
+    <string name="clean_note">Galeridekileri tek tek sorar. Favorilerin sorulmaz.</string>
+    <string name="clean_start">Başla</string>
+    <plurals name="clean_left">
+        <item quantity="one">%d fotoğraf kaldı</item>
+        <item quantity="other">%d fotoğraf kaldı</item>
+    </plurals>
+    <string name="clean_mixed">Karışık</string>
+    <string name="clean_oldest">Önce eskiler</string>
+    <string name="clean_largest">Önce büyükler</string>
+    <string name="clean_loading">Galeriye bakılıyor…</string>
+    <string name="clean_done">Hepsine baktın</string>
+    <string name="clean_done_note">Tuttukların bir daha sorulmaz.</string>
+    <string name="clean_again">Tuttuklarımı yeniden sor</string>
+    <!-- %2$s: dosyaların toplam boyutu -->
+    <plurals name="clean_move">
+        <item quantity="one">%1$d fotoğrafı çöpe taşı (%2$s)</item>
+        <item quantity="other">%1$d fotoğrafı çöpe taşı (%2$s)</item>
+    </plurals>
+    <string name="clean_move_short">Çöpe taşı</string>
+    <plurals name="clean_leave">
+        <item quantity="one">Ayırdığın %d fotoğraf hâlâ galeride</item>
+        <item quantity="other">Ayırdığın %d fotoğraf hâlâ galeride</item>
+    </plurals>
+    <string name="clean_leave_note">Çöp kutusundakiler 30 gün içinde geri alınabilir.</string>
+    <string name="clean_leave_yes">Taşımadan çık</string>
+    <string name="clean_failed">Fotoğraflar taşınamadı</string>
+
     <!-- Ayarlar -->
     <string name="access_button">İzinler ve kısıtlamalar</string>
     <string name="wait_time">Bekleme süresi</string>

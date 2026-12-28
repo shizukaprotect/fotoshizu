@@ -158,6 +158,14 @@ public final class MainActivity extends Activity {
         hero.addView(row, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
         body.addView(hero);
 
+        LinearLayout clean = ui.panel(18);
+        clean.addView(ui.label(getString(R.string.clean_title), getString(R.string.clean_note)));
+        clean.addView(ui.button(getString(R.string.clean_start), Ui.TINT, Ui.ACCENT, Ui.SOFT, v -> {
+            if (Access.photos(this)) startActivity(new Intent(this, CleanActivity.class));
+            else go(ACCESS);
+        }), ui.size(Ui.FILL, ui.dp(48), 0, 0, 12));
+        body.addView(clean, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
+
         LinearLayout head = ui.row();
         head.setMinimumHeight(ui.dp(48)); // düğme sonradan gelince liste kaymasın
         head.addView(ui.text(getString(R.string.in_trash), 15, Ui.MUTED, true), ui.size(0, Ui.WRAP, 1, 0, 0));

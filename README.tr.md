@@ -47,6 +47,11 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 - **Yanlışlıkla silmezsin.** Süre dolarsa fotoğraf kalır. Silinen fotoğraf Android'in çöp kutusuna gider ve 30 gün içinde geri alınabilir.
 - **Arka arkaya çekim.** Birkaç fotoğraf tek adada toplanır: *Hepsini sil*, *Hepsini tut* ya da *Tek tek bak*. Beşten fazlaysa *Hepsini sil* ikinci dokunuş ister.
 
+**Eski fotoğraflar**
+
+- **Tek tek ayıkla.** Galeride birikenler karışık, önce eskiler ya da önce büyükler sırasıyla sorulur. Sağa kaydırınca kalır, sola kaydırınca ayrılır. Ayırdıkların, sen *çöpe taşı*'ya dokunana kadar galeride durur.
+- **Tuttukların bir daha sorulmaz,** favorilerin hiç sorulmaz.
+
 **Ayarlar**
 
 - **Bekleme süresi:** 2-30 saniye ya da sen seçene kadar.
@@ -119,6 +124,7 @@ gradle assembleRelease
 | `Island` | Ada ve geri sayım |
 | `TrashActivity` | Çöp kutusuna taşır, geri alır |
 | `MainActivity` | Ana sayfa, çöp kutusu, ayarlar ve izinler |
+| `CleanActivity`, `Sieve` | Eski fotoğrafları ayıklama |
 | `Gallery` | Galeri sorguları |
 
 `main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca

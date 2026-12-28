@@ -5,11 +5,15 @@ package com.shizukaprotect.fotoshizu;
 import android.content.Context;
 import android.content.SharedPreferences;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 /** Ayarlar. */
 final class Store {
     static final String ALL = "all", CAMERA = "camera", FOLDERS = "folders";
+
+    private static final int KEPT = 20000;
 
     private final SharedPreferences prefs;
 
@@ -39,6 +43,27 @@ final class Store {
     /** Sorulmuş ya da sorulacak, henüz karara bağlanmamış fotoğrafların kimlikleri, virgülle ayrılmış. */
     String waiting() { return prefs.getString("waiting", ""); }
     void waiting(String value) { prefs.edit().putString("waiting", value).apply(); }
+
+    /** Temizlikte fotoğrafların sorulma sırası, bkz. Sieve. */
+    int order() { return prefs.getInt("order", Sieve.MIXED); }
+    void order(int value) { prefs.edit().putInt("order", value).apply(); }
+
+    /** Temizlikte "Tut" denenlerin kimlikleri; bir daha sorulmazlar. Çok uzarsa en eskiler unutulur. */
+    Set<Long> kept() {
+        Set<Long> kept = new LinkedHashSet<>();
+        for (String id : prefs.getString("kept", "").split(",")) if (!id.isEmpty()) kept.add(Long.parseLong(id));
+        return kept;
+    }
+
+    void kept(Set<Long> value) {
+        for (Iterator<Long> oldest = value.iterator(); value.size() > KEPT; ) {
+            oldest.next();
+            oldest.remove();
+        }
+        StringBuilder text = new StringBuilder();
+        for (long id : value) text.append(text.length() == 0 ? "" : ",").append(id);
+        prefs.edit().putString("kept", text.toString()).apply();
+    }
 
     boolean wants(Photo photo) {
         switch (source()) {
