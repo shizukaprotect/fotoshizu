@@ -75,7 +75,11 @@ public class ShareActivityTest {
         assertEquals("foto-1.jpg", copy.getLastPathSegment()); // eski ad çekim gününü söylüyordu
         assertEquals("image/jpeg", send.getType());
         assertTrue((send.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0);
-        assertFalse(new String(read(copy), StandardCharsets.ISO_8859_1).contains(StripTest.SECRET));
+        // JDK 17'de Robolectric dosya tanıtıcısını açamıyor; bu yüzden kopya diskten okunur.
+        File file = new File(context.getCacheDir(), "temiz/" + String.join("/", copy.getPathSegments()));
+        byte[] shared = java.nio.file.Files.readAllBytes(file.toPath());
+        assertTrue(shared.length > 0);
+        assertFalse(new String(shared, StandardCharsets.ISO_8859_1).contains(StripTest.SECRET));
         assertNotNull(text("Silinenler: konum, telefon bilgisi, tarih"));
     }
 
