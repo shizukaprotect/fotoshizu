@@ -170,6 +170,12 @@ public final class MainActivity extends Activity {
         }), ui.size(Ui.FILL, ui.dp(48), 0, 0, 10));
         body.addView(clean, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
 
+        LinearLayout share = ui.panel(18);
+        share.addView(ui.label(getString(R.string.share_title), getString(R.string.share_about)));
+        share.addView(ui.button(getString(R.string.share_pick), Ui.TINT, Ui.ACCENT, Ui.SOFT, v ->
+            startActivity(new Intent(this, ShareActivity.class))), ui.size(Ui.FILL, ui.dp(48), 0, 0, 12));
+        body.addView(share, ui.size(Ui.FILL, Ui.WRAP, 0, 0, 14));
+
         LinearLayout head = ui.row();
         head.setMinimumHeight(ui.dp(48)); // düğme sonradan gelince liste kaymasın
         head.addView(ui.text(getString(R.string.in_trash), 15, Ui.MUTED, true), ui.size(0, Ui.WRAP, 1, 0, 0));

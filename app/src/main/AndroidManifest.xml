@@ -44,6 +44,26 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
             android:exported="false" />
 
+        <!-- Başka uygulamalardaki "Paylaş" menüsünde de çıkar. -->
+        <activity
+            android:name=".ShareActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="true"
+            android:label="@string/share_title">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name=".Copies"
+            android:authorities="${applicationId}.kopyalar"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- Görünmez: Android'in çöp kutusu isteği bir etkinlikten başlatılmak zorunda. -->
         <activity
             android:name=".TrashActivity"

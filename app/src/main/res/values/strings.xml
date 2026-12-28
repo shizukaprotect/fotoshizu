@@ -191,4 +191,36 @@
     <string name="granted">✓ Tamam</string>
     <string name="turn_on">Aç</string>
     <string name="allow_all_needed">\"Tümüne izin ver\" seçilmeden yeni fotoğrafları göremem</string>
+
+    <!-- Temiz paylaş -->
+    <string name="share_title">Temiz paylaş</string>
+    <string name="share_about">Konumu, telefon bilgisini ve tarihi silip fotoğrafın temiz kopyasını paylaşır.</string>
+    <string name="share_pick">Fotoğraf seç</string>
+    <string name="share_no_picker">Fotoğraf seçici açılamadı</string>
+    <string name="share_working">Temizleniyor</string>
+    <string name="share_progress">%1$d / %2$d</string>
+    <plurals name="share_ready">
+        <item quantity="one">%d fotoğraf hazır</item>
+        <item quantity="other">%d fotoğraf hazır</item>
+    </plurals>
+    <string name="share_nothing">Paylaşılacak temiz fotoğraf yok</string>
+    <string name="share_removed">Silinenler: %s</string>
+    <string name="share_place">konum</string>
+    <string name="share_device">telefon bilgisi</string>
+    <string name="share_date">tarih</string>
+    <string name="share_attached">dosyaya eklenmiş video veya resim</string>
+    <string name="share_other">diğer notlar</string>
+    <string name="share_clean_already">Gizli bilgi bulunmadı.</string>
+    <string name="share_all_gone">Kopyalarda gizli bilgi yok.</string>
+    <plurals name="share_redrawn">
+        <item quantity="one">%d fotoğrafın biçimi (örneğin HEIC) doğrudan temizlenemiyor, yeniden kaydedildi.</item>
+        <item quantity="other">%d fotoğrafın biçimi (örneğin HEIC) doğrudan temizlenemiyor, yeniden kaydedildi.</item>
+    </plurals>
+    <string name="share_note">Galerindeki aslına dokunulmadı. Fotoğrafta görünen yazılar, yüzler ve yerler durur.</string>
+    <plurals name="share_failed">
+        <item quantity="one">%d fotoğraf temizlenemedi, paylaşılmayacak.</item>
+        <item quantity="other">%d fotoğraf temizlenemedi, paylaşılmayacak.</item>
+    </plurals>
+    <string name="share_send">Paylaş</string>
+    <string name="share_close">Kapat</string>
 </resources>
