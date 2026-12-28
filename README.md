@@ -88,6 +88,16 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 
 Download the APK only from this repository's Releases page. The signing fingerprint is in [`SECURITY.md`](SECURITY.md).
 
+### Updates
+
+FotoShizu does not look for new versions itself. The free, open-source app [Obtainium](https://github.com/ImranR98/Obtainium) can do that for you:
+
+1. In Obtainium open **Add app** and paste this address: `https://github.com/shizukaprotect/fotoshizu`
+2. Tap **Add**.
+
+Obtainium takes the APK from the same Releases page and tells you when there is a new one. Android installs an update over
+your app only if it is signed with the same key, and your data stays.
+
 <details>
 <summary><b>If something goes wrong</b></summary>
 
