@@ -50,6 +50,11 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 - **Find similar photos.** Shows copies of a picture and near-identical shots side by side and asks which one stays. None comes marked for deletion. Worked out on your phone; favourites and screenshots are left out.
 - **Kept photos are not asked about again,** and favourites are never asked about.
 
+**Sharing**
+
+- **Share clean.** Shares a photo without its location, phone details and date. Anything attached to the file, such as the video of a motion photo, goes too. Opens from the home page or from the *Share* menu of other apps. The original is untouched.
+- JPEG, PNG, WebP and GIF pictures are not compressed again. Formats such as HEIC are saved again, very large ones shrunk to 24 megapixels. The copy loses its HDR brightness.
+
 **Settings**
 
 - **Waiting time:** 2-30 seconds, or until you choose.
@@ -135,6 +140,7 @@ gradle assembleRelease
 | `MainActivity` | Home, trash, settings and permissions |
 | `CleanActivity`, `Sieve` | Sorting out old photos |
 | `SimilarActivity`, `Twins`, `Look` | Finding similar photos and asking about them |
+| `ShareActivity`, `Strip`, `Copies` | Removing hidden details and sharing the copy |
 | `Gallery` | Gallery queries |
 
 GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and

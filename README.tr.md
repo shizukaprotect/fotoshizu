@@ -53,6 +53,11 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 - **Benzerleri bul.** Aynı karenin kopyalarını ve arka arkaya çekilmiş benzer fotoğrafları yan yana gösterir, hangisinin kalacağını sorar. Hiçbiri baştan silinecek diye işaretli gelmez. Hesap telefonda yapılır; favorilere ve ekran görüntülerine bakılmaz.
 - **Tuttukların bir daha sorulmaz,** favorilerin hiç sorulmaz.
 
+**Paylaşma**
+
+- **Temiz paylaş.** Fotoğrafı konum, telefon bilgisi ve tarih olmadan paylaşır. Hareketli fotoğrafın videosu gibi dosyaya eklenenler de düşer. Ana sayfadan ya da başka uygulamaların *Paylaş* menüsünden açılır. Aslına dokunulmaz.
+- JPEG, PNG, WebP ve GIF'te resim yeniden sıkıştırılmaz. HEIC gibi biçimler yeniden kaydedilir, çok büyükleri 24 megapiksele küçülür. HDR parlaklığı kopyada kaybolur.
+
 **Ayarlar**
 
 - **Bekleme süresi:** 2-30 saniye ya da sen seçene kadar.
@@ -138,6 +143,7 @@ gradle assembleRelease
 | `MainActivity` | Ana sayfa, çöp kutusu, ayarlar ve izinler |
 | `CleanActivity`, `Sieve` | Eski fotoğrafları ayıklama |
 | `SimilarActivity`, `Twins`, `Look` | Benzer fotoğrafları bulma ve sorma |
+| `ShareActivity`, `Strip`, `Copies` | Gizli bilgileri silip kopyayı paylaşma |
 | `Gallery` | Galeri sorguları |
 
 `main` dalına her gönderimde GitHub bir APK derler. Sürüm, **Actions › APK › Run workflow** ile elle ve yalnızca

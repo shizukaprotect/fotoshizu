@@ -189,4 +189,36 @@
     <string name="granted">✓ Granted</string>
     <string name="turn_on">Allow</string>
     <string name="allow_all_needed">I cannot see new photos unless you choose \"Allow all\"</string>
+
+    <!-- Share clean -->
+    <string name="share_title">Share clean</string>
+    <string name="share_about">Removes the location, phone details and date, and shares a clean copy.</string>
+    <string name="share_pick">Pick photos</string>
+    <string name="share_no_picker">Could not open the photo picker</string>
+    <string name="share_working">Cleaning</string>
+    <string name="share_progress">%1$d / %2$d</string>
+    <plurals name="share_ready">
+        <item quantity="one">%d photo ready</item>
+        <item quantity="other">%d photos ready</item>
+    </plurals>
+    <string name="share_nothing">No clean photo to share</string>
+    <string name="share_removed">Removed: %s</string>
+    <string name="share_place">location</string>
+    <string name="share_device">phone details</string>
+    <string name="share_date">date</string>
+    <string name="share_attached">attached video or picture</string>
+    <string name="share_other">other notes</string>
+    <string name="share_clean_already">No hidden details found.</string>
+    <string name="share_all_gone">The copies carry no hidden details.</string>
+    <plurals name="share_redrawn">
+        <item quantity="one">%d photo is in a format (such as HEIC) that cannot be cleaned directly, so it was saved again.</item>
+        <item quantity="other">%d photos are in a format (such as HEIC) that cannot be cleaned directly, so they were saved again.</item>
+    </plurals>
+    <string name="share_note">The original in your gallery is untouched. Text, faces and places visible in the photo remain.</string>
+    <plurals name="share_failed">
+        <item quantity="one">%d photo could not be cleaned and will not be shared.</item>
+        <item quantity="other">%d photos could not be cleaned and will not be shared.</item>
+    </plurals>
+    <string name="share_send">Share</string>
+    <string name="share_close">Close</string>
 </resources>
