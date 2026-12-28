@@ -91,6 +91,16 @@ karar verirsiniz. Bir şeye dokunmazsanız fotoğraf kalır.
 
 APK'yı yalnızca bu deponun Sürümler sayfasından indir. İmza parmak izi [`SECURITY.md`](SECURITY.md) dosyasındadır.
 
+### Güncelleme
+
+FotoShizu yeni sürüm olup olmadığına kendisi bakmaz. Ücretsiz ve açık kaynaklı [Obtainium](https://github.com/ImranR98/Obtainium) bunu senin için yapabilir:
+
+1. Obtainium'da **Uygulama ekle**'yi aç ve şu adresi yapıştır: `https://github.com/shizukaprotect/fotoshizu`
+2. **Ekle**'ye dokun.
+
+Obtainium APK'yı aynı Sürümler sayfasından alır ve yenisi çıkınca haber verir. Android, güncellemeyi yalnızca aynı anahtarla
+imzalanmışsa uygulamanın üstüne kurar. Verilerin yerinde kalır.
+
 <details>
 <summary><b>Sorun olursa</b></summary>
 
