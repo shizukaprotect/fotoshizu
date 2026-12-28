@@ -47,6 +47,7 @@ When a new photo lands in your gallery, **a small island** opens at the top of t
 **Old photos**
 
 - **Sort them out one by one.** What has piled up in the gallery is asked in mixed order, oldest first or largest first. Swipe right to keep, left to set aside. Photos you set aside stay in the gallery until you tap *Move to trash*.
+- **Find similar photos.** Shows copies of a picture and near-identical shots side by side and asks which one stays. None comes marked for deletion. Worked out on your phone; favourites and screenshots are left out.
 - **Kept photos are not asked about again,** and favourites are never asked about.
 
 **Settings**
@@ -133,6 +134,7 @@ gradle assembleRelease
 | `TrashActivity` | Moves to the trash, restores |
 | `MainActivity` | Home, trash, settings and permissions |
 | `CleanActivity`, `Sieve` | Sorting out old photos |
+| `SimilarActivity`, `Twins`, `Look` | Finding similar photos and asking about them |
 | `Gallery` | Gallery queries |
 
 GitHub builds an APK on every push to `main`. A release is published by hand with **Actions › APK › Run workflow**, and

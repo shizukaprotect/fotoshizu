@@ -53,6 +53,8 @@ public final class FakeGallery extends ContentProvider {
         return this;
     }
 
+    void folder(long id, String name) { photos.execSQL("UPDATE photos SET bucket_display_name=? WHERE _id=?", new Object[] {name, id}); }
+
     /** Kullanıcı isteği onaylamış ve Android bunları taşımış gibi yapar. */
     void trash(List<Long> ids) {
         for (long id : ids) photos.execSQL("UPDATE photos SET is_trashed=1 WHERE _id=" + id);
